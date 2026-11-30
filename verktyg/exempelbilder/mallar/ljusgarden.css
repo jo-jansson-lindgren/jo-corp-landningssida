@@ -1,0 +1,7 @@
+/* Salong Ljusgården: skogsgrönt, salvia, puderrosa och gräddvitt. Inter i lugna vikter, vanlig skiftning.
+   Bågformade bildramar, centrerad uppställning och tunna linjer. */
+:root{ --skog:#22382B; --salvia:#AEBBA0; --salvia-ljus:#DCE3D3; --puder:#F2DED2; --gradde:#FAF6F0; }
+body{ font-family:'Inter', sans-serif; color:var(--skog); background:var(--puder); }
+.bage{ border-radius:999px 999px 0 0; overflow:hidden; position:relative; }
+.namn{ font-weight:600; letter-spacing:-.02em; }
+.marke{ display:block; margin:0 auto; }
