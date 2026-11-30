@@ -153,7 +153,7 @@ section[id]{ scroll-margin-top:5.5rem; }
 .nav-bar::before{
   content:""; position:absolute; z-index:-1; pointer-events:none;
   top:.3rem; bottom:.3rem; left:calc(1.75rem + var(--shift) - .7rem); right:calc(1.75rem + var(--shift) - .7rem);
-  border-radius:99px; background:rgba(251,250,247,.96); border:1px solid var(--line);
+  border-radius:99px; background:#FBFAF7; border:1px solid var(--line);
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -22px rgba(22,21,20,.45);
   opacity:0; transform:scale(1.03, 1.15);
   transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
@@ -212,6 +212,8 @@ section[id]{ scroll-margin-top:5.5rem; }
   .nav-links ul{ flex-direction:column; align-items:stretch; gap:.1rem; }
   .nav-links a{ display:flex; min-height:48px; padding:0 1rem; border-radius:14px; font-size:1.05rem; font-weight:600; color:var(--ink); }
   .nav-cta{ margin-left:0; }
+  /* no sideways shift here, so the panel is placed against the whole bar and not the button group */
+  .nav.is-scrolled .brand, .nav.is-scrolled .nav-right{ transform:none; }
 }
 @media (max-width:420px){
   .nav-bar{ padding-left:.9rem; padding-right:.75rem; gap:.4rem; }
@@ -1278,7 +1280,7 @@ html.lenis, html.lenis body{ height:auto; }
 /* theme "Moln och persimon": Pantone's 2026 Cloud Dancer as the page, near-black ink, one persimmon accent.
    Every page except the 3D start page uses it (body class "cloud"); the shared rules below read these tokens. */
 body.cloud{
-  --paper:#F0EEE9; --panel:#FFFFFF; --ink:#161514; --ink-soft:#57534C; --ink-faint:#6E6A62;
+  --paper:#F0EEE9; --panel:#FFFFFF; --ink:#161514; --ink-soft:#57534C; --ink-faint:#66625A;
   --line:#DEDAD1; --accent:#161514; --accent-ink:#F0EEE9; --accent-soft:#E6E2D9;
   --shadow:rgba(22,21,20,.06); --shadow-strong:rgba(22,21,20,.14);
   /* persimmon: --pers for shapes and big text, --pers-ink where it must be readable as small text */
@@ -1504,3 +1506,5 @@ body.cloud{
   .ph-big-num{ font-size:clamp(5.5rem, 26vw, 8rem); }
 }
 @media (prefers-reduced-motion:reduce){ .ph-film img, .ph-play{ transition:none; } }
+/* long booking label on small screens: a full-width button with the text centred */
+@media (max-width:600px){ .contact-actions .btn-primary{ width:100%; justify-content:center; text-align:center; } }
