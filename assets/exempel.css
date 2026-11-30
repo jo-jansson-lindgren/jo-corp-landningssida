@@ -1,0 +1,59 @@
+/* Exempelsidan och case-sidorna: inläggsbilder i sina riktiga format (4:5, 9:16, 1:1),
+   korten för de påhittade företagen och märkningen riktig/påhittad.
+   Laddas efter styles.css. Färgerna i inläggsbilderna är företagens egna (innehåll), sajtens ytor
+   använder bara sajtens egna tokens. */
+
+/* ---------- hero: inläggen står upprätt (4:5) i stället för kvadrater ---------- */
+.ex-hero .hero-stack{ aspect-ratio:1 / 1.18; }
+.ex-hero .hero-stack img{ aspect-ratio:4 / 5; object-fit:cover; }
+.ex-hero .hero-stack .s1{ width:58%; }
+.ex-hero .hero-stack .s2{ width:50%; }
+.ex-hero .hero-stack .s3{ width:52%; }
+.ex-hero .hero-stack img.kvadrat{ aspect-ratio:1; }
+
+/* ---------- avsnittsrubriker ---------- */
+.ex-del{ margin-bottom:2rem; max-width:60ch; }
+.ex-del h2{ font-size:clamp(1.6rem, 1.6vw + 1rem, 2.1rem); margin-top:.7rem; }
+.ex-del .sub{ margin-top:.9rem; color:var(--ink-soft); font-size:1.02rem; line-height:1.6; }
+
+/* ---------- etiketter: korta, på en rad ---------- */
+.ex-tag{ white-space:nowrap; }
+.ex-meta{ display:block; margin:.1rem 0 .55rem; font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); }
+
+/* ---------- korten för de påhittade företagen ---------- */
+.ex-kort{ display:grid; grid-template-columns:1fr; gap:1.3rem; }
+@media (min-width:640px){ .ex-kort{ grid-template-columns:1fr 1fr; } }
+@media (min-width:1000px){ .ex-kort{ grid-template-columns:repeat(3, 1fr); } }
+.ex-kort .case-media{ aspect-ratio:auto; display:flex; align-items:flex-end; gap:.6rem; padding:1rem 1rem 0; background:var(--bg, var(--line)); overflow:hidden; }
+.ex-kort .case-media img{ flex:var(--r) 1 0; min-width:0; width:100%; height:auto; aspect-ratio:var(--ar); border-radius:8px 8px 0 0; box-shadow:0 10px 24px -16px rgba(0,0,0,.45); }
+.ex-kort .case-body h3{ margin-top:.2rem; }
+.ex-kort .case-tag{ margin-bottom:.5rem; }
+.ex-not{ border:1px dashed var(--ink-faint); border-radius:16px; padding:1.4rem 1.4rem 1.5rem; display:flex; flex-direction:column; justify-content:center; background:transparent; }
+.ex-not h3{ font-family:'Space Grotesk', sans-serif; font-size:1.1rem; font-weight:600; margin-bottom:.6rem; }
+.ex-not p{ color:var(--ink-soft); line-height:1.6; }
+.ex-not p + p{ margin-top:.7rem; }
+
+/* ---------- galleri med inlägg i sina riktiga format ----------
+   Varje bild får flex-grow = bredd/höjd, då blir alla lika höga utan att något beskärs.
+   På smal skärm blir det två rader med två bilder (.ex-par). */
+.ex-galleri{ display:flex; flex-direction:column; gap:1.1rem; margin:1.6rem 0 1.3rem; }
+.ex-par{ display:flex; align-items:flex-start; gap:.8rem; }
+@media (min-width:760px){
+  .ex-galleri{ flex-direction:row; align-items:flex-start; gap:.9rem; }
+  .ex-par{ display:contents; }
+}
+.ex-galleri figure{ margin:0; flex:var(--r) 1 0; min-width:0; }
+.ex-galleri .ex-bild{ border-radius:10px; overflow:hidden; border:1px solid var(--line); background:var(--line); }
+.ex-galleri img{ display:block; width:100%; height:auto; aspect-ratio:var(--ar); transition:transform .5s cubic-bezier(.16,1,.3,1); }
+.ex-galleri figcaption{ margin-top:.55rem; display:flex; flex-direction:column; gap:.15rem; }
+.ex-galleri figcaption .ex-plattform{ font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); }
+.ex-galleri figcaption .ex-typ{ font-size:.82rem; color:var(--ink-faint); line-height:1.35; }
+@media (hover:hover) and (pointer:fine){ .ex-galleri figure:hover img{ transform:scale(1.03); } }
+
+/* riktig kund först, tydligt avskild */
+.ex-riktig{ border:1px solid var(--ink); }
+.ex-riktig .platform-gallery figcaption.case-tag{ white-space:nowrap; letter-spacing:.03em; }
+.ex-avdelare{ display:flex; align-items:center; gap:1rem; margin:3.2rem 0 2rem; color:var(--ink-faint); font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; }
+.ex-avdelare::before, .ex-avdelare::after{ content:''; flex:1; height:1px; background:var(--line); }
+
+@media (prefers-reduced-motion:reduce){ .ex-galleri img{ transition:none; } }

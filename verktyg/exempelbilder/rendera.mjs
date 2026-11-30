@@ -1,6 +1,6 @@
 // Gör om inläggsbilderna för de påhittade exempelföretagen.
 // Varje inlägg är en liten HTML-fil i mallar/. Skriptet öppnar den i Chromium (Playwright)
-// och sparar en JPG i assets/exempel/ med samma namn.
+// och sparar en JPG i assets/exempel/ med samma namn (1080 px bred), plus en liten version <namn>-540.jpg.
 //
 // Kör från repots rot:
 //   node verktyg/exempelbilder/hamta-foton.mjs     (en gång, hämtar fotona från Unsplash)
@@ -57,5 +57,13 @@ for (const fil of filer) {
   }
   console.log(`${namn}  ${w}x${h}  kvalitet ${q}  ${Math.round(storlek / 1024)} kB${utanfor.length ? '  VARNING text utanför: ' + utanfor.join(' | ') : ''}`);
   await page.close();
+  // Liten version (halva bredden) som sajten visar i flödet. Den stora används på skärmar med hög upplösning.
+  const liten = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 0.5 });
+  await liten.goto(pathToFileURL(join(MALLAR, fil)).href, { waitUntil: 'load' });
+  await liten.evaluate(() => document.fonts.ready);
+  const litenNamn = fil.replace(/\.html$/, '-540.jpg');
+  await liten.screenshot({ path: join(UT, litenNamn), type: 'jpeg', quality: 82, clip: { x: 0, y: 0, width: w, height: h } });
+  console.log(`${litenNamn}  ${w / 2}x${h / 2}  ${Math.round(statSync(join(UT, litenNamn)).size / 1024)} kB`);
+  await liten.close();
 }
 await browser.close();
