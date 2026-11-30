@@ -1545,6 +1545,10 @@ body.cloud{
 .samtycke-knapp:focus-visible, .samtycke-text a:focus-visible{
   outline:3px solid var(--pers, #E2573A); outline-offset:3px;
 }
+@media (min-width:561px){
+  /* på dator: nere till höger, ovanför chattknappen, så att texten i hero inte täcks */
+  .samtycke{ left:auto; right:1rem; bottom:5rem; }
+}
 @media (max-width:560px){
   /* ovanför chattknappen, så att de aldrig ligger på varandra */
   .samtycke{ left:.75rem; right:.75rem; width:auto; bottom:4.25rem; padding:.85rem .95rem .95rem; }
