@@ -1328,10 +1328,16 @@ body.cloud::before{ display:none; }
   font-size:var(--fs-small, .875rem); font-weight:600; color:var(--ink); letter-spacing:0;
 }
 .real-tag::before{ content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--ink); }
-.case-tag.is-real{ background:var(--ink); color:var(--paper); }
-.case-tag.is-made-up{ background:transparent; border:1px dashed var(--ink-faint); color:var(--ink-soft); }
+.cloud .case-tag.is-real{ background:var(--ink); color:var(--paper); }
+.cloud .case-tag.is-made-up{ background:transparent; border:1px dashed var(--ink-faint); color:var(--ink-soft); }
 /* small visible note under pictures from the made-up example companies */
 .ph-cap{ margin-top:1rem; text-align:center; font-size:var(--fs-small, .875rem); color:var(--ink-faint); }
+figure.ph-visual{ margin:0; }
+.contact-actions .case-link{ margin-top:0; }
+/* plain text links inside running text */
+.om-turbinable a, .tj-more a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.tj-more{ color:var(--ink-soft); max-width:60ch; line-height:1.6; }
+@media (hover:hover) and (pointer:fine){ .om-turbinable a:hover, .tj-more a:hover{ color:var(--pers-ink); } }
 .cloud .btn-primary:hover{ background:var(--pers-ink); color:#fff; }
 .cloud .cookie-bar .btn-primary:hover{ background:var(--pers-ink); }
 /* the film popup stays a dark card; only its tag follows the persimmon accent */
