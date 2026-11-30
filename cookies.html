@@ -21,15 +21,26 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/chat.js" defer></script>
 <script src="assets/news.js" defer></script>
-  <!-- Metricool besöksstatistik -->
-  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"2c25e3d0df4e8039b9ecde25638a81e6"})});</script>
 </head>
 <body class="cloud">
 
 <a class="skip" href="#main">Till innehållet</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="JO Marketing Solutions" width="33" height="33" />JO Marketing Solutions</a>
+<header class="nav" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="33" height="33" />JO Marketing Solutions</a>
+    <div class="nav-right">
+      <nav class="nav-links" id="nav-links" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
+          <li><a href="exempel.html">Exempel</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="boka.html">Boka möte</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Meny</span></button>
+    </div>
   </div>
 </header>
 
@@ -38,7 +49,7 @@
     <div class="wrap">
       <p class="eyebrow hero-in d1">Cookiepolicy</p>
       <h1 class="hero-in d2">Kakor på den här sidan</h1>
-      <p class="sub hero-in d3">Kort sagt: vi sätter inga spårande kakor. Här är exakt vad sidan faktiskt gör.</p>
+      <p class="sub hero-in d3">Kort sagt: sidan sätter inga kakor. Statistik startar bara om du säger ja. Här är exakt vad sidan gör.</p>
     </div>
   </section>
 
@@ -47,31 +58,52 @@
   <section>
     <div class="wrap">
       <div class="legal reveal">
-        <p class="updated">Uppdaterad: 18 oktober 2026</p>
+        <p class="updated">Uppdaterad: 30 november 2026</p>
 
         <div>
           <h2>Vad är kakor</h2>
-          <p>Kakor (cookies) är små textfiler som sparas i din webbläsare, ofta för att komma ihåg inställningar eller spåra besök mellan sidor.</p>
+          <p>Kakor (cookies) är små textfiler som sparas i din webbläsare. De används ofta för att komma ihåg inställningar eller för att följa besök mellan sidor. Statistik behövs inte för att sidan ska fungera. Därför frågar vi dig först.</p>
         </div>
 
         <div>
-          <h2>Kakor vi faktiskt använder</h2>
-          <p>Den här sidan sätter inga egna kakor. Vi har ingen inloggning, inget kundkonto och ingen annonsspårning som skulle kräva det.</p>
+          <h2>Inga kakor</h2>
+          <p>Den här sidan sätter inga kakor. Vi har ingen inloggning, inget kundkonto och ingen annonsspårning.</p>
+        </div>
+
+        <div>
+          <h2>Statistik, bara om du säger ja</h2>
+          <p>Första gången du besöker sidan visas en ruta med två knappar: "Neka alla" och "Acceptera alla". Ingen statistik startar innan du har tryckt på "Acceptera alla". Trycker du på "Neka alla" laddas ingen statistik alls.</p>
+          <p>Säger du ja startar tre tjänster. Alla tre får, som en del av själva anropet, din IP-adress och information om din webbläsare (webbläsarsträngen). Utöver det tar de emot följande:</p>
           <ul>
-            <li><strong>Cloudflare Web Analytics</strong> — kakfri besöksstatistik. Räknar sidvisningar i aggregerad form utan att sätta någon kaka eller skapa en profil av dig.</li>
-            <li><strong>Metricool</strong> — kakfri besöksstatistik. Skickar vilken sida du besöker, vilken sida du kom ifrån och fönsterstorlek. Sparar ingenting i din webbläsare och ger dig inget unikt id.</li>
-            <li><strong>Umami</strong> — kakfri statistik över sidvisningar och vilka knappar som används (t.ex. mejllänken eller paketval). Sparar ingenting i din webbläsare och skickar aldrig det du skriver.</li>
+            <li><strong>Cloudflare Web Analytics:</strong> adressen till sidan du besöker (utan det som står efter frågetecknet), vilken sida du kom ifrån, hur lång tid sidan tar att ladda och vilken webbläsare och version du använder. Cloudflare skriver att tjänsten inte använder kakor eller annan lagring i webbläsaren (<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflares egen beskrivning</a>).</li>
+            <li><strong>Metricool:</strong> hela adressen till sidan du besöker, även det som står efter frågetecknet eller #-tecknet i adressen, storleken på ditt webbläsarfönster och vilken sida du kom ifrån. Metricool skriver att besöksräknaren inte sätter kakor, inte sparar något i din webbläsare och inte ger dig något unikt id (<a href="https://help.metricool.com/use-of-cookies-in-metricool-v5dg7" target="_blank" rel="noopener">Metricools egen beskrivning</a>).</li>
+            <li><strong>Umami:</strong> adressen och titeln på sidan du besöker, skärmstorlek, språk i webbläsaren och vilken sida du kom ifrån. Umami får också veta vilka knappar och externa länkar du klickar på, till exempel mejladressen, ett paket eller chattknappen. För knappar som leder till kontaktsidan skickas knappens text (högst 40 tecken). För externa länkar skickas bara namnet på sidan du går till, till exempel instagram.com. Skickar du en fråga i chatten får Umami veta att en fråga skickades, men inte vad du skrev. Det du skriver i fält eller i chatten skickas aldrig till Umami. Umami skriver att tjänsten inte använder kakor (<a href="https://docs.umami.is/docs/faq" target="_blank" rel="noopener">Umamis egen beskrivning</a>).</li>
+          </ul>
+          <p>Mer om vad som händer med uppgifterna står i vår <a href="integritetspolicy.html">integritetspolicy</a>.</p>
+        </div>
+
+        <div>
+          <h2>Det här sparas i din webbläsare</h2>
+          <p>Sidan sparar några små uppgifter i din webbläsare. Det är inte kakor, utan så kallad lokal lagring (<code class="mono">localStorage</code> och <code class="mono">sessionStorage</code>). Uppgifterna stannar i din webbläsare och skickas inte till oss eller till någon annan.</p>
+          <ul>
+            <li><code class="mono">jo-cookie-consent</code>: ditt val om statistik (ja eller nej) och datumet då du valde. Det behövs för att vi ska kunna respektera ditt val, så det kräver inget samtycke.</li>
+            <li><code class="mono">jo-news-seen</code>: att du har stängt vår nyhetsruta eller öppnat filmen i den, så att rutan inte visas igen.</li>
+            <li><code class="mono">jo-turbinable-seen</code>: att du har stängt eller använt rutan om Turbinable, så att den inte visas igen. Rutan visas bara under lanseringen.</li>
+            <li><code class="mono">jo-chat-history</code>: din chatt med vår AI-assistent, bara om du skriver något i chatten. Den ligger i <code class="mono">sessionStorage</code> och försvinner när du stänger fliken.</li>
           </ul>
         </div>
 
         <div>
-          <h2>Lokal lagring i din webbläsare</h2>
-          <p>Vi sparar en enda liten uppgift lokalt i din webbläsare (inte en kaka, utan så kallad <code class="mono">localStorage</code>): att du har sett och stängt kakbannern. Den skickas aldrig till oss eller till någon tredje part.</p>
+          <h2>Ändra ditt val</h2>
+          <p>Du kan ändra dig när du vill. Ändrar du från ja till nej slutar statistiken direkt och sidan laddas om utan statistik.</p>
+          <p data-samtycke-status></p>
+          <p><button type="button" class="btn-primary" data-andra-samtycke>Ändra val för statistik</button></p>
+          <p>Har du sagt nej frågar vi igen efter 6 månader. Har du sagt ja frågar vi igen efter 12 månader. Du kan också rensa lokal lagring för den här sidan i din webbläsares inställningar. Då visas rutan igen nästa gång.</p>
         </div>
 
         <div>
-          <h2>Hantera dina inställningar</h2>
-          <p>Eftersom vi inte sätter spårande kakor finns inget att stänga av i vår tjänst. Vill du ändå rensa lokal lagring kan du göra det i din webbläsares inställningar.</p>
+          <h2>Boka möte hos Cal.com</h2>
+          <p>Bokningssidan för möten ligger hos tjänsten Cal.com. Vi bäddar inte in något från Cal.com på våra sidor. Cal.com laddas först när du själv klickar dig vidare dit. På Cal.coms sida kan Cal.com använda egna kakor enligt sina egna regler. Läs mer i <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.coms integritetspolicy</a>.</p>
         </div>
 
         <div>
@@ -97,7 +129,7 @@
         <li class="reveal"><a href="tjanster.html" data-page="tjanster"><span class="num">01</span><span><strong>Tjänster</strong><small>Strategi, varumärke och innehåll, och uppföljning varje månad.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="paket.html" data-page="paket"><span class="num">02</span><span><strong>Paket &amp; pris</strong><small>Från 900 kr i månaden. Ingen bindning, månad för månad.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="plattformar.html" data-page="plattformar"><span class="num">03</span><span><strong>Plattformar</strong><small>Instagram, Facebook, TikTok, Canva och Google Business Profile.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li class="reveal"><a href="exempel.html" data-page="exempel"><span class="num">04</span><span><strong>Exempel</strong><small>Fyra exempel på hur ett upplägg kan se ut.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li class="reveal"><a href="exempel.html" data-page="exempel"><span class="num">04</span><span><strong>Exempel</strong><small>Sex exempel på hur ett upplägg kan se ut.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="om-oss.html" data-page="om-oss"><span class="num">05</span><span><strong>Om oss</strong><small>Två personer bakom JO Marketing Solutions, och hur vi jobbar.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="kontakt.html" data-page="kontakt"><span class="num">06</span><span><strong>Kontakt</strong><small>Boka ett samtal. Första månaden är gratis för nya kunder.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
@@ -111,16 +143,26 @@
       <div>
         <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="22" height="22" />JO Marketing Solutions</a>
         <p class="footer-tagline">Digital strategi, varumärke och analys för lokala och växande företag.</p>
+        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Skriv upp dig på <a href="https://turbinable.com" target="_blank" rel="noopener">turbinable.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Sidor</h3>
         <ul class="footer-links">
           <li><a href="tjanster.html">Tjänster</a></li>
-          <li><a href="paket.html">Paket &amp; pris</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
           <li><a href="plattformar.html">Plattformar</a></li>
           <li><a href="exempel.html">Exempel</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="boka.html">Boka möte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Läs mer</h3>
+        <ul class="footer-links">
+          <li><a href="vanliga-fragor.html">Vanliga frågor</a></li>
+          <li><a href="sociala-medier-kalmar.html">Sociala medier i Kalmar</a></li>
+          <li><a href="google-profil-kalmar.html">Google-profil i Kalmar</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -137,12 +179,12 @@
     <div class="footer-legal">
       <a href="integritetspolicy.html">Integritetspolicy</a>
       <a href="anvandarvillkor.html">Användarvillkor</a>
-      <a href="cookies.html">Cookies</a>
+      <a href="cookies.html" aria-current="page">Cookies</a>
+      <a href="cookies.html" data-andra-samtycke>Ändra val för statistik</a>
     </div>
     <p class="footer-mark" aria-hidden="true">JO Marketing Solutions</p>
   </div>
 </footer>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1da19df595b94cac81930ecb394a876e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

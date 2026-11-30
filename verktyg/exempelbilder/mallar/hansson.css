@@ -1,0 +1,11 @@
+/* Hansson VVS: marinblått, signalorange och stålgrått. IBM Plex Mono i versaler för rubriker, Inter för text.
+   Raka hörn, rutnät som en ritning, numrerade steg. */
+:root{ --bla:#0F2638; --bla2:#173650; --orange:#F26A21; --stal:#E5EAEE; --vit:#FFFFFF; }
+body{ font-family:'Inter', sans-serif; color:var(--bla); background:var(--stal); }
+.mono{ font-family:'Plex Mono', monospace; font-weight:500; text-transform:uppercase; letter-spacing:.02em; }
+.ritning{ background-color:var(--bla); color:var(--vit);
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size:54px 54px; background-position:-1px -1px; }
+.logga{ display:inline-flex; align-items:center; gap:14px; font-family:'Plex Mono', monospace; font-weight:500; font-size:28px; letter-spacing:.04em; }
+.logga i{ width:30px; height:30px; background:var(--orange); display:block; }
+.etikett{ display:inline-block; background:var(--orange); color:var(--bla); font-family:'Plex Mono', monospace; font-weight:500; font-size:26px; letter-spacing:.08em; padding:10px 18px; text-transform:uppercase; }

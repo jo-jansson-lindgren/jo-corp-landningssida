@@ -1,0 +1,27 @@
+/* Extra stil för sociala-medier-kalmar.html, google-profil-kalmar.html och vanliga-fragor.html.
+   Allt annat kommer från styles.css. */
+
+/* the one button in the hero, under the lead text */
+.ph-cta{ margin-top:2rem; }
+.ph-cta .btn-primary, .contact-card .btn-primary{ max-width:100%; text-align:left; line-height:1.35; }
+.ph-cta .btn-primary svg, .contact-card .btn-primary svg{ flex:none; }
+
+/* plain text links inside running text */
+.prose a, .section-head .sub a, .price-note a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.prose a:hover, .section-head .sub a:hover, .price-note a:hover{ color:var(--accent); }
+
+/* a simple list with small dots (google-profil-kalmar.html) */
+.sidor-list{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.7rem; }
+.sidor-list li{ color:var(--ink-soft); font-size:1.05rem; line-height:1.6; }
+
+/* two tiers side by side instead of three */
+@media (min-width:900px){ .tiers.tiers-2{ grid-template-columns:repeat(2,1fr); max-width:52rem; } }
+
+/* the question list gets the same width as running text */
+.faq-page{ max-width:52rem; margin-inline:auto; }
+.faq-page + p, .band .wrap > .faq-page ~ *{ max-width:52rem; margin-inline:auto; }
+/* open marker: a minus sign instead of a dash */
+.faq details[open] summary::after{ content:"\2212"; }
+
+/* a four-digit price stays on one line in the hero box */
+.ph-price-long .ph-price-amount{ white-space:nowrap; font-size:clamp(2.6rem, 4.4vw, 4.2rem); }

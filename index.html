@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JO Marketing Solutions – marknadsföring som går att mäta</title>
+<title>JO Marketing Solutions: marknadsföring som går att mäta</title>
 <meta name="description" content="Digital strategi, varumärke och innehåll för lokala och växande företag. Tydliga paket från 900 kr/mån, ingen bindningstid och månadsrapport i klarspråk." />
 <link rel="canonical" href="https://jomarketingsolutions.se/" />
 <meta name="google-site-verification" content="1MDgV_ywS2vjefcBYX0KWmWSp7H0C07ay-SYtYrqYeE" />
@@ -54,6 +54,7 @@
 </script>
 <link rel="icon" href="assets/favicon.png" type="image/png" />
 <meta name="theme-color" content="#F0EEE9" />
+<link rel="preload" href="assets/fonts/archivo-extrabold-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/styles.css" />
 <link rel="stylesheet" href="assets/chat.css" />
 <link rel="stylesheet" href="assets/news.css" />
@@ -61,44 +62,59 @@
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/lugn.js" defer></script>
-<script src="assets/silk.js" defer></script>
 <script src="assets/chat.js" defer></script>
 <script src="assets/news.js" defer></script>
-  <!-- Metricool besöksstatistik -->
-  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"2c25e3d0df4e8039b9ecde25638a81e6"})});</script>
 </head>
 <body class="calm cloud">
 <!-- calm backdrop: a soft light from above and two slow warm glows -->
 <div class="l-backdrop" aria-hidden="true"><span class="l-beam"></span><span class="l-aura a1"></span><span class="l-aura a2"></span></div>
 
 <a class="skip" href="#main">Till innehållet</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="JO Marketing Solutions" width="33" height="33" />JO Marketing Solutions</a>
+<header class="nav" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="33" height="33" />JO Marketing Solutions</a>
+    <div class="nav-right">
+      <nav class="nav-links" id="nav-links" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
+          <li><a href="exempel.html">Exempel</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="boka.html">Boka möte</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Meny</span></button>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ---------- start: text left, one phone right ---------- -->
+  <!-- ---------- start: a big short headline high up, one button, the phone standing in a light studio, three facts at the bottom ---------- -->
   <section class="l-hero" aria-labelledby="hero-title">
+    <!-- the studio: a lit back wall, a soft horizon and a floor under the phone -->
+    <div class="l-studio" aria-hidden="true"><span class="l-studio-floor"></span></div>
     <div class="wrap l-hero-grid">
       <div class="l-hero-text">
-        <h1 id="hero-title" class="l-in">Marknadsföring som <span class="nowrap"><em>syns</em>,</span> känns rätt och går att mäta</h1>
-        <p class="l-lead l-in">Vi tar fram bilden, skriver texten och lägger ut inlägget. Ni godkänner allt innan det publiceras.</p>
-        <div class="l-ctas l-in">
-          <a class="btn-primary" href="paket.html">Se paket &amp; pris</a>
-          <a class="l-ghost" href="#inlaggen">Se riktiga inlägg <span aria-hidden="true">↓</span></a>
+        <h1 id="hero-title" class="l-in"><span class="l-h1-line"><span>Vi sköter</span> <em>inläggen.</em></span> <span class="l-h1-line"><span>Du sköter</span> <span>kunderna.</span></span></h1>
+        <p class="l-lead l-in">Äger du ett litet företag? Då har du fullt upp, och därför gör vi bilden, texten och schemat åt dig.</p>
+        <div class="l-act l-in">
+          <div class="l-ctas">
+            <a class="btn-primary l-cta-main" href="boka.html">Boka ett kort möte med en av våra grundare<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <p class="l-proof"><span class="l-proof-who">En av våra första kunder:</span> <span class="l-proof-what"><strong>+249&nbsp;%</strong> fler likes per inlägg</span></p>
         </div>
-        <dl class="l-proof l-in">
-          <div><dt>+249 %</dt><dd>fler likes per inlägg</dd></div>
-          <div><dt>900 kr</dt><dd>i månaden, från</dd></div>
-          <div><dt>Ingen</dt><dd>bindningstid</dd></div>
-        </dl>
       </div>
 
+      <ul class="l-facts l-in" aria-label="Kort om våra paket">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg><p><b>Från 900&nbsp;kr i månaden</b><span>Priser utan moms</span></p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.9-.9"/></svg><p><b>Ingen bindningstid</b><span>Du kan sluta när du vill</span></p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 15l2 2 3.5-3.5"/></svg><p><b>Första månaden gratis</b><span>För nya kunder</span></p></li>
+      </ul>
+
       <div class="l-hero-phone l-in" aria-hidden="true">
-        <div class="phone-light"></div>
+        <span class="l-phone-shadow"></span>
         <div class="phone-float">
         <div class="phone-holder" data-tilt>
           <div class="iphone" data-ui>
@@ -138,29 +154,22 @@
           </div>
         </div>
         </div>
-        <div class="phone-shadow"></div>
       </div>
     </div>
   </section>
 
-  <!-- ---------- the posts: a wall of real posts around one phone (idea from the Figma template).
-       The section is held still while you scroll: the columns drift and the phone steps through the five posts. ---------- -->
+  <!-- ---------- the real customer: one phone steps through five real posts while the section is held still.
+       Only this customer's own pictures are shown here, on a plain background (the gallery of examples comes later). ---------- -->
   <section class="l-sec l-show" id="inlaggen" aria-labelledby="show-title">
     <div class="wrap">
-      <header class="l-head l-head-center reveal">
+      <header class="l-head reveal">
+        <p class="real-tag">Riktig kund, annat namn</p>
         <h2 id="show-title">Fem inlägg på fem veckor</h2>
-        <p class="l-lead">Vår första kund är en behandlingsstudio i Kalmar som säljer kurser på distans. Kundens namn är borttaget.</p>
+        <p class="l-lead">En av våra första kunder är en behandlingsstudio i Kalmar som säljer kurser på distans. Kundens namn är borttaget.</p>
       </header>
     </div>
     <div class="l-wall" data-wall>
       <div class="l-wall-sticky">
-        <div class="l-wall-cols" aria-hidden="true">
-          <div class="l-wall-col" style="--dir:1"><img src="assets/riktiga/1-reiki-bild2-tips.jpg" alt="" loading="lazy" /><img src="assets/riktiga/meditationsledare-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/4-massor-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/2-ansikte-bild2-tips.jpg" alt="" loading="lazy" /><img src="assets/riktiga/fotvard-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/3-meditation-bild2-tips.jpg" alt="" loading="lazy" /></div>
-          <div class="l-wall-col" style="--dir:-1"><img src="assets/riktiga/kristall-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/3-meditation-bild2-tips.jpg" alt="" loading="lazy" /><img src="assets/riktiga/hostmorker-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/1-reiki-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/2-ansikte-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/4-massor-bild2-tips.jpg" alt="" loading="lazy" /></div>
-          <div class="l-wall-gap"></div>
-          <div class="l-wall-col" style="--dir:-1"><img src="assets/riktiga/2-ansikte-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/fotvard-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/4-massor-bild2-tips.jpg" alt="" loading="lazy" /><img src="assets/riktiga/3-meditation-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/1-reiki-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/kristall-foto.jpg" alt="" loading="lazy" /></div>
-          <div class="l-wall-col" style="--dir:1"><img src="assets/riktiga/hostmorker-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/1-reiki-bild2-tips.jpg" alt="" loading="lazy" /><img src="assets/riktiga/kristall-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/meditationsledare-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/3-meditation-bild1-foto.jpg" alt="" loading="lazy" /><img src="assets/riktiga/4-massor-bild1-foto.jpg" alt="" loading="lazy" /></div>
-        </div>
         <div class="l-wall-phone" aria-hidden="true">
           <div class="phone-holder" data-tilt>
             <div class="iphone" data-ui>
@@ -172,33 +181,33 @@
         </div>
         <!-- the screen above is built from these five texts (lugn.js); the one being shown is visible -->
         <div class="l-wall-captions">
-        <article class="l-step" data-post data-src="assets/riktiga/1-reiki-bild1-foto.jpg" data-title="Reiki I – kurs på distans" data-likes="6" data-comments="3" data-date="19 oktober">
+        <article class="l-step" data-post data-src="assets/riktiga/1-reiki-bild1-foto.jpg" data-title="Reiki I, kurs på distans" data-date="19 oktober">
           <img class="l-step-img" src="assets/riktiga/1-reiki-bild1-foto.jpg" alt="Reiki I-kursen: händer som ger behandling i levande ljus" width="1080" height="1080" loading="lazy" />
-          <p class="l-meta mono">19 okt · 6 likes · 3 kommentarer</p>
-          <h3>Reiki I – kurs på distans</h3>
-          <p>Händer som ger behandling i levande ljus. Det enda inlägget i jämförelsen som fått kommentarer.</p>
+          <p class="l-meta mono">19 okt</p>
+          <h3>Reiki I, kurs på distans</h3>
+          <p>Händer som ger behandling i levande ljus.</p>
         </article>
-        <article class="l-step" data-post data-src="assets/riktiga/kristall-foto.jpg" data-title="Kristallhealing – distansutbildning" data-likes="11" data-comments="0" data-date="21 september">
+        <article class="l-step" data-post data-src="assets/riktiga/kristall-foto.jpg" data-title="Kristallhealing, distansutbildning" data-date="21 september">
           <img class="l-step-img" src="assets/riktiga/kristall-foto.jpg" alt="Kristallhealing-utbildningen: händer som håller en bergkristall" width="640" height="640" loading="lazy" />
-          <p class="l-meta mono">21 sept · 11 likes</p>
-          <h3>Kristallhealing – distansutbildning</h3>
-          <p>Händer som håller en bergkristall. Flest likes av de fem.</p>
+          <p class="l-meta mono">21 sept</p>
+          <h3>Kristallhealing, distansutbildning</h3>
+          <p>Händer som håller en bergkristall.</p>
         </article>
-        <article class="l-step" data-post data-src="assets/riktiga/meditationsledare-foto.jpg" data-title="Bli meditationsledare" data-likes="9" data-comments="0" data-date="28 september">
+        <article class="l-step" data-post data-src="assets/riktiga/meditationsledare-foto.jpg" data-title="Bli meditationsledare" data-date="28 september">
           <img class="l-step-img" src="assets/riktiga/meditationsledare-foto.jpg" alt="Utbildningen till meditationsledare: kvinna som mediterar i ljust rum" width="640" height="640" loading="lazy" />
-          <p class="l-meta mono">28 sept · 9 likes</p>
+          <p class="l-meta mono">28 sept</p>
           <h3>Bli meditationsledare</h3>
           <p>En kvinna som mediterar i ett ljust rum.</p>
         </article>
-        <article class="l-step" data-post data-src="assets/riktiga/hostmorker-foto.jpg" data-title="Höstmörker och lugna stunder" data-likes="5" data-comments="0" data-date="12 oktober">
+        <article class="l-step" data-post data-src="assets/riktiga/hostmorker-foto.jpg" data-title="Höstmörker och lugna stunder" data-date="12 oktober">
           <img class="l-step-img" src="assets/riktiga/hostmorker-foto.jpg" alt="Höstinlägg: kvinna med ett tänt ljus i händerna" width="640" height="640" loading="lazy" />
-          <p class="l-meta mono">12 okt · 5 likes</p>
+          <p class="l-meta mono">12 okt</p>
           <h3>Höstmörker och lugna stunder</h3>
           <p>Ett säsongsinlägg: ett tänt ljus i händerna.</p>
         </article>
-        <article class="l-step" data-post data-src="assets/riktiga/fotvard-foto.jpg" data-title="Diplomerad fotvårdare" data-likes="3" data-comments="0" data-date="5 oktober">
+        <article class="l-step" data-post data-src="assets/riktiga/fotvard-foto.jpg" data-title="Diplomerad fotvårdare" data-date="5 oktober">
           <img class="l-step-img" src="assets/riktiga/fotvard-foto.jpg" alt="Fotvårdsutbildningen: fotvård med handskar" width="640" height="640" loading="lazy" />
-          <p class="l-meta mono">5 okt · 3 likes</p>
+          <p class="l-meta mono">5 okt</p>
           <h3>Diplomerad fotvårdare</h3>
           <p>Fotvård med handskar, för utbildningen till fotvårdare.</p>
         </article>
@@ -217,8 +226,8 @@
       <div class="l-stats reveal" data-stats>
         <div class="stat-grid">
           <div class="stat stat-main">
-            <p class="stat-num"><span class="stat-sign">+</span><b data-count="249">249</b><span class="stat-unit">%</span></p>
-            <p class="stat-label">fler likes per inlägg i snitt</p>
+            <p class="stat-num"><span class="stat-who">En av våra första kunder:</span> <span class="stat-sign">+</span><b data-count="249">249</b><span class="stat-unit">%</span></p>
+            <p class="stat-label">fler likes per inlägg</p>
             <p class="stat-base mono">1,95 → 6,8 likes</p>
           </div>
           <div class="stat">
@@ -226,13 +235,55 @@
             <p class="stat-label">samma ämne, Reiki</p>
             <p class="stat-base mono">2 → 6 likes</p>
           </div>
-          <div class="stat">
-            <p class="stat-num"><b data-count="0">0</b><span class="stat-arrow">→</span><b data-count="3">3</b></p>
-            <p class="stat-label">kommentarer</p>
-            <p class="stat-base mono">på 20 inlägg → på ett</p>
-          </div>
         </div>
-        <p class="real-note">Kundens 20 kursinlägg januari–mars 2026 jämfört med våra 5 inlägg september–oktober 2026. Siffrorna kommer från kundens Instagram och hämtades 21 okt 2026. Inlägg som den nya loggan och recensioner räknas inte.</p>
+        <p class="real-note">Kundens 20 kursinlägg (jan till mars 2026) mot våra 5 inlägg (sept till okt 2026). Källa: kundens Instagram.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- the gallery: a mix of posts we have made, most of them for made-up companies (see exempel.html).
+       It sits after the real customer's story and numbers, so it never shares a screen with the "Riktig kund" tag.
+       No two neighbours share a company or a kind of post (order worked out in a script, checked in the browser). ---------- -->
+  <section class="l-sec l-gal" id="galleri" aria-labelledby="gal-title">
+    <div class="wrap l-gal-grid">
+      <header class="l-gal-head">
+        <h2 id="gal-title">Så kan era inlägg se ut</h2>
+        <p class="l-gal-note">Bilderna är exempel vi har gjort. De flesta företagen är påhittade.</p>
+        <a class="l-textlink" href="exempel.html">Se alla exempel<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </header>
+      <div class="l-gal-wall" data-gal>
+          <ul class="l-gal-col" data-dir="1">
+            <li data-firma="solros" data-typ="lista"><img src="assets/exempel/solros-2-tips-540.jpg" srcset="assets/exempel/solros-2-tips-540.jpg 540w, assets/exempel/solros-2-tips.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: tipsbild från Café Solros med tre tips för godare kaffe hemma" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="ljusgarden" data-typ="foto"><img src="assets/exempel/ljusgarden-1-foto-540.jpg" srcset="assets/exempel/ljusgarden-1-foto-540.jpg 540w, assets/exempel/ljusgarden-1-foto.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Instagram-inlägg för Salong Ljusgården med salongen i en bågformad ram" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="hansson" data-typ="fraga"><img src="assets/exempel/hansson-3-fraga-540.jpg" srcset="assets/exempel/hansson-3-fraga-540.jpg 540w, assets/exempel/hansson-3-fraga.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: fråga och svar från Hansson VVS om lukt från golvbrunnen" width="1080" height="1080" loading="lazy" decoding="async" /></li>
+            <li data-firma="fyrtornet" data-typ="foto"><img src="assets/exempel/fyrtornet-1-foto-540.jpg" srcset="assets/exempel/fyrtornet-1-foto-540.jpg 540w, assets/exempel/fyrtornet-1-foto.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Instagram-inlägg för Trattoria Fyrtornet med en tallrik carbonara" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="solros" data-typ="ord"><img src="assets/exempel/solros-4-visste-du-540.jpg" srcset="assets/exempel/solros-4-visste-du-540.jpg 540w, assets/exempel/solros-4-visste-du.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: visste du-bild från Café Solros om ordet fika" width="1080" height="1080" loading="lazy" decoding="async" /></li>
+            <li data-firma="ljusgarden" data-typ="video"><img src="assets/exempel/ljusgarden-4-reels-540.jpg" srcset="assets/exempel/ljusgarden-4-reels-540.jpg 540w, assets/exempel/ljusgarden-4-reels.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Reels-omslag för Salong Ljusgården: mjuka lockar med locktång" width="1080" height="1920" loading="lazy" decoding="async" /></li>
+          </ul>
+          <ul class="l-gal-col" data-dir="-1">
+            <li data-firma="hansson" data-typ="foto"><img src="assets/exempel/hansson-1-foto-540.jpg" srcset="assets/exempel/hansson-1-foto-540.jpg 540w, assets/exempel/hansson-1-foto.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Facebook-inlägg för Hansson VVS: händer som byter vattenlås under en diskbänk" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="fyrtornet" data-typ="video"><img src="assets/exempel/fyrtornet-4-tiktok-540.jpg" srcset="assets/exempel/fyrtornet-4-tiktok-540.jpg 540w, assets/exempel/fyrtornet-4-tiktok.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: TikTok-omslag för Trattoria Fyrtornet: pastan görs här, varje morgon" width="1080" height="1920" loading="lazy" decoding="async" /></li>
+            <li data-firma="riktig" data-typ="lista"><img src="assets/riktiga/2-ansikte-bild2-tips.jpg" alt="Inlägg för en riktig kund: tipsbild om vad som ingår i en kurs i ansiktsbehandling" width="1080" height="1080" loading="lazy" decoding="async" /></li>
+            <li data-firma="lykke" data-typ="citat"><img src="assets/exempel/lykke-4-citat-540.jpg" srcset="assets/exempel/lykke-4-citat-540.jpg 540w, assets/exempel/lykke-4-citat.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Instagram-story från Boutique Lykke med butikens motto: köp färre plagg, välj dem du vill bära länge" width="1080" height="1920" loading="lazy" decoding="async" /></li>
+            <li data-firma="hansson" data-typ="lista"><img src="assets/exempel/hansson-2-steg-540.jpg" srcset="assets/exempel/hansson-2-steg-540.jpg 540w, assets/exempel/hansson-2-steg.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: steg för steg-bild från Hansson VVS om hur man stänger av vattnet vid en läcka" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="riktig" data-typ="foto"><img src="assets/riktiga/kristall-foto.jpg" alt="Inlägg för en riktig kund: händer som håller en bergkristall" width="640" height="640" loading="lazy" decoding="async" /></li>
+          </ul>
+          <ul class="l-gal-col" data-dir="1">
+            <li data-firma="ljusgarden" data-typ="lista"><img src="assets/exempel/ljusgarden-2-tips-540.jpg" srcset="assets/exempel/ljusgarden-2-tips-540.jpg 540w, assets/exempel/ljusgarden-2-tips.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: tipsbild från Salong Ljusgården: 3 saker att tänka på innan du klipper lugg" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="riktig" data-typ="foto"><img src="assets/riktiga/1-reiki-bild1-foto.jpg" alt="Inlägg för en riktig kund: händer som ger behandling i levande ljus" width="1080" height="1080" loading="lazy" decoding="async" /></li>
+            <li data-firma="fyrtornet" data-typ="ord"><img src="assets/exempel/fyrtornet-3-tips-540.jpg" srcset="assets/exempel/fyrtornet-3-tips-540.jpg 540w, assets/exempel/fyrtornet-3-tips.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: kökstips från Trattoria Fyrtornet: spara pastavattnet" width="1080" height="1080" loading="lazy" decoding="async" /></li>
+            <li data-firma="riktig" data-typ="foto"><img src="assets/riktiga/meditationsledare-foto.jpg" alt="Inlägg för en riktig kund: kvinna som mediterar i ett ljust rum" width="640" height="640" loading="lazy" decoding="async" /></li>
+            <li data-firma="solros" data-typ="video"><img src="assets/exempel/solros-3-tiktok-540.jpg" srcset="assets/exempel/solros-3-tiktok-540.jpg 540w, assets/exempel/solros-3-tiktok.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: TikTok-omslag för Café Solros: händer som formar en deg, med texten 05.30 så tidigt börjar din fika" width="1080" height="1920" loading="lazy" decoding="async" /></li>
+            <li data-firma="fyrtornet" data-typ="meny"><img src="assets/exempel/fyrtornet-2-meny-540.jpg" srcset="assets/exempel/fyrtornet-2-meny-540.jpg 540w, assets/exempel/fyrtornet-2-meny.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: veckans lunchmeny från Trattoria Fyrtornet, måndag till fredag" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+          </ul>
+          <ul class="l-gal-col" data-dir="-1">
+            <li data-firma="solros" data-typ="foto"><img src="assets/exempel/solros-1-foto-540.jpg" srcset="assets/exempel/solros-1-foto-540.jpg 540w, assets/exempel/solros-1-foto.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Instagram-inlägg för Café Solros: närbild på en kardemummabulle med texten nybakat i morse" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="lykke" data-typ="omslag"><img src="assets/exempel/lykke-2-karusell-540.jpg" srcset="assets/exempel/lykke-2-karusell-540.jpg 540w, assets/exempel/lykke-2-karusell.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: karusellomslag från Boutique Lykke: garderoben i fem plagg" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="hansson" data-typ="video"><img src="assets/exempel/hansson-4-tiktok-540.jpg" srcset="assets/exempel/hansson-4-tiktok-540.jpg 540w, assets/exempel/hansson-4-tiktok.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: TikTok-omslag för Hansson VVS om varför frusna rör spricker" width="1080" height="1920" loading="lazy" decoding="async" /></li>
+            <li data-firma="lykke" data-typ="lista"><img src="assets/exempel/lykke-3-tips-540.jpg" srcset="assets/exempel/lykke-3-tips-540.jpg 540w, assets/exempel/lykke-3-tips.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: tipsbild från Boutique Lykke om hur man tar hand om ull" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+            <li data-firma="ljusgarden" data-typ="ord"><img src="assets/exempel/ljusgarden-3-ord-540.jpg" srcset="assets/exempel/ljusgarden-3-ord-540.jpg 540w, assets/exempel/ljusgarden-3-ord.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: bild från Salong Ljusgården med ordet värmeskydd och ett kort hårtips" width="1080" height="1080" loading="lazy" decoding="async" /></li>
+            <li data-firma="lykke" data-typ="foto"><img src="assets/exempel/lykke-1-foto-540.jpg" srcset="assets/exempel/lykke-1-foto-540.jpg 540w, assets/exempel/lykke-1-foto.jpg 1080w" sizes="(min-width: 821px) 12rem, 17rem" alt="Påhittat exempel: Instagram-inlägg för Boutique Lykke med en kamelfärgad kappa mot en stenvägg" width="1080" height="1350" loading="lazy" decoding="async" /></li>
+          </ul>
       </div>
     </div>
   </section>
@@ -265,8 +316,8 @@
           <h3>Analys &amp; uppföljning</h3>
           <!-- the real average likes per post: before us and with us -->
           <div class="l-card-art l-bars" aria-hidden="true">
-            <div><span style="--h:.29"></span><small>1,95</small><em>Före</em></div>
-            <div><span style="--h:1"></span><small>6,8</small><em>Med oss</em></div>
+            <div><span style="--h:.29"></span><em>Före</em></div>
+            <div><span style="--h:1"></span><em>Med oss</em></div>
           </div>
           <div class="l-card-foot">
             <p>Vi mäter det som spelar roll. I Standard och Plus får ni en månadsrapport i klarspråk.</p>
@@ -285,7 +336,7 @@
       </header>
       <ol class="l-steps">
         <li class="reveal"><span class="mono">1</span><h3>Samtal</h3><p>Vi pratar om era mål, kanaler och vad ni vill uppnå.</p></li>
-        <li class="reveal"><span class="mono">2</span><h3>Plan</h3><p>Vi sätter innehållsplan, tonalitet och första utkast till mallar.</p></li>
+        <li class="reveal"><span class="mono">2</span><h3>Plan</h3><p>Vi sätter innehållsplan, ton och första utkast till mallar.</p></li>
         <li class="reveal"><span class="mono">3</span><h3>Produktion</h3><p>Vi tar fram innehållet, ni godkänner innan det publiceras.</p></li>
         <li class="reveal"><span class="mono">4</span><h3>Rapport</h3><p>Månadsvis uppföljning med resultat och nästa steg.</p></li>
       </ol>
@@ -311,7 +362,7 @@
           <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Gratis testmånad för nya kunder</div>
           <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Upp till 20 % lägre pris om du betalar för en längre period</div>
         </div>
-        <a class="btn-primary" href="paket.html">Se paket &amp; pris</a>
+        <a class="case-link" href="paket.html">Se alla paket och priser <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
@@ -320,14 +371,14 @@
   <section class="l-sec band" id="kontakt" aria-label="Kontakt">
     <div class="wrap">
       <div class="contact-card reveal">
-        <h2>Vill du ha en marknadsföring som hänger ihop — och som ni kan följa upp?</h2>
-        <p class="sub">Hör av dig så tar vi ett första, förutsättningslöst samtal om strategi, varumärke och vad ni vill uppnå.</p>
+        <h2>Vill du ha en marknadsföring som hänger ihop, och som ni kan följa upp?</h2>
+        <p class="sub">Boka en tid så tar vi ett första, förutsättningslöst samtal om strategi, varumärke och vad ni vill uppnå.</p>
         <div class="contact-actions">
-          <a class="btn-primary" href="mailto:otto@jomarketingsolutions.se">
-            Skicka ett mejl
+          <a class="btn-primary" href="boka.html">
+            Boka ett kort möte med en av våra grundare
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="contact-mail">eller skriv direkt till <code>otto@jomarketingsolutions.se</code></span>
+          <span class="contact-mail">eller mejla <a href="mailto:otto@jomarketingsolutions.se">otto@jomarketingsolutions.se</a></span>
         </div>
       </div>
     </div>
@@ -342,7 +393,7 @@
         <li class="reveal"><a href="tjanster.html" data-page="tjanster"><span class="num">01</span><span><strong>Tjänster</strong><small>Strategi, varumärke och innehåll, och uppföljning varje månad.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="paket.html" data-page="paket"><span class="num">02</span><span><strong>Paket &amp; pris</strong><small>Från 900 kr i månaden. Ingen bindning, månad för månad.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="plattformar.html" data-page="plattformar"><span class="num">03</span><span><strong>Plattformar</strong><small>Instagram, Facebook, TikTok, Canva och Google Business Profile.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li class="reveal"><a href="exempel.html" data-page="exempel"><span class="num">04</span><span><strong>Exempel</strong><small>Fyra exempel på hur ett upplägg kan se ut.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li class="reveal"><a href="exempel.html" data-page="exempel"><span class="num">04</span><span><strong>Exempel</strong><small>Sex exempel på hur ett upplägg kan se ut.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="om-oss.html" data-page="om-oss"><span class="num">05</span><span><strong>Om oss</strong><small>Två personer bakom JO Marketing Solutions, och hur vi jobbar.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
         <li class="reveal"><a href="kontakt.html" data-page="kontakt"><span class="num">06</span><span><strong>Kontakt</strong><small>Boka ett samtal. Första månaden är gratis för nya kunder.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
@@ -356,16 +407,26 @@
       <div>
         <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="22" height="22" />JO Marketing Solutions</a>
         <p class="footer-tagline">Digital strategi, varumärke och analys för lokala och växande företag.</p>
+        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Skriv upp dig på <a href="https://turbinable.com" target="_blank" rel="noopener">turbinable.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Sidor</h3>
         <ul class="footer-links">
           <li><a href="tjanster.html">Tjänster</a></li>
-          <li><a href="paket.html">Paket &amp; pris</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
           <li><a href="plattformar.html">Plattformar</a></li>
           <li><a href="exempel.html">Exempel</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="boka.html">Boka möte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Läs mer</h3>
+        <ul class="footer-links">
+          <li><a href="vanliga-fragor.html">Vanliga frågor</a></li>
+          <li><a href="sociala-medier-kalmar.html">Sociala medier i Kalmar</a></li>
+          <li><a href="google-profil-kalmar.html">Google-profil i Kalmar</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -383,10 +444,10 @@
       <a href="integritetspolicy.html">Integritetspolicy</a>
       <a href="anvandarvillkor.html">Användarvillkor</a>
       <a href="cookies.html">Cookies</a>
+      <a href="cookies.html" data-andra-samtycke>Ändra val för statistik</a>
     </div>
     <p class="footer-mark" aria-hidden="true">JO Marketing Solutions</p>
   </div>
 </footer>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1da19df595b94cac81930ecb394a876e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

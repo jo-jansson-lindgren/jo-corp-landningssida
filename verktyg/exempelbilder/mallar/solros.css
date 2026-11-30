@@ -1,0 +1,8 @@
+/* Café Solros: varm gul, espresso och grädde. Space Grotesk, gemener, runda former och klistermärken. */
+:root{ --sol:#F4B63F; --sol-ljus:#FFE1A1; --kaffe:#2A1810; --gradde:#FFF5E3; --tegel:#C4552C; }
+body{ font-family:'Space Grotesk', sans-serif; color:var(--kaffe); background:var(--gradde); }
+.logga{ display:inline-flex; align-items:center; gap:16px; padding:14px 28px 14px 16px; border-radius:999px; background:var(--gradde); font-weight:700; font-size:34px; letter-spacing:-.01em; color:var(--kaffe); }
+.logga svg{ width:52px; height:52px; flex:none; }
+.logga.pa-gult{ background:var(--kaffe); color:var(--gradde); }
+.lapp{ background:var(--sol); color:var(--kaffe); border-radius:44px; padding:40px 48px 44px; }
+.ort{ font-size:28px; font-weight:500; letter-spacing:.02em; }

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boka ett kort möte | JO Marketing Solutions</title>
+<meta name="description" content="Svara på fyra korta frågor och boka ett kort möte med en av våra grundare." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://jomarketingsolutions.se/boka" />
+<meta property="og:title" content="Boka ett kort möte | JO Marketing Solutions" />
+<meta property="og:description" content="Boka ett kort möte med en av våra grundare." />
+<meta property="og:image" content="https://jomarketingsolutions.se/media/jo-launch-1x1-poster.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.png" type="image/png" />
+<link rel="stylesheet" href="assets/styles.css" />
+<link rel="stylesheet" href="assets/boka.css" />
+<noscript><style>.boka-sub{ display:none; }</style></noscript>
+<!-- Den här sidan laddar inte chatten (chat.js), nyhetsrutan (news.js) eller rörelseeffekterna
+     (gsap, ScrollTrigger, lenis). De stör formuläret. -->
+<script src="assets/site.js" defer></script>
+<script src="assets/boka.js" defer></script>
+</head>
+<body class="cloud">
+
+<a class="skip" href="#main">Till innehållet</a>
+<header class="nav" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="33" height="33" />JO Marketing Solutions</a>
+    <div class="nav-right">
+      <nav class="nav-links" id="nav-links" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
+          <li><a href="exempel.html">Exempel</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="boka.html" aria-current="page">Boka möte</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Meny</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="boka">
+  <div class="wrap">
+    <h1 class="boka-title">Boka ett kort möte med en av våra grundare</h1>
+    <p class="boka-sub">Fyra korta frågor, en i taget.</p>
+
+    <noscript>
+      <p class="boka-noscript">Formuläret behöver JavaScript för att fungera. Mejla oss i stället på
+        <a href="mailto:otto@jomarketingsolutions.se">otto@jomarketingsolutions.se</a>, så återkommer vi.</p>
+    </noscript>
+
+    <!-- Integritet: fälten har inget name-attribut och formuläret skickas aldrig till vår egen adress.
+         boka.js stoppar varje skickning och bygger bara länken till Cal.com (eller mejlet i reservläget). -->
+    <form id="boka-form" class="boka-form" novalidate hidden autocomplete="on">
+      <div class="boka-progress">
+        <p id="boka-count" class="boka-count">Fråga 1 av 4</p>
+        <div class="boka-bar" aria-hidden="true"><span id="boka-bar-fill"></span></div>
+      </div>
+
+      <!-- Fråga 1 -->
+      <div class="boka-step" data-step="1" hidden>
+        <label class="boka-q" for="f-foretag">Vad heter ert företag?</label>
+        <input class="boka-input" id="f-foretag" type="text" inputmode="text" autocomplete="organization"
+               autocapitalize="words" spellcheck="false" enterkeyhint="next"
+               aria-describedby="boka-count err-foretag" aria-invalid="false" />
+        <p class="boka-error" id="err-foretag" aria-live="polite"></p>
+      </div>
+
+      <!-- Fråga 2: en riktig radiogrupp (piltangenter flyttar valet, Tab går in och ut ur gruppen).
+           form="boka-ingen-form" pekar på ett formulär som inte finns, så valet kan aldrig skickas med i någon adress. -->
+      <fieldset class="boka-step" data-step="2" hidden aria-describedby="boka-count err-bransch">
+        <legend class="boka-q">Vilken bransch?</legend>
+        <div class="boka-options">
+          <label class="boka-opt"><input type="radio" name="boka-bransch" form="boka-ingen-form" value="Frisör och skönhet" /><span>Frisör och skönhet</span></label>
+          <label class="boka-opt"><input type="radio" name="boka-bransch" form="boka-ingen-form" value="Restaurang och café" /><span>Restaurang och café</span></label>
+          <label class="boka-opt"><input type="radio" name="boka-bransch" form="boka-ingen-form" value="Hantverkare" /><span>Hantverkare</span></label>
+          <label class="boka-opt"><input type="radio" name="boka-bransch" form="boka-ingen-form" value="Butik" /><span>Butik</span></label>
+          <label class="boka-opt"><input type="radio" name="boka-bransch" form="boka-ingen-form" value="Annat" /><span>Annat</span></label>
+        </div>
+        <p class="boka-error" id="err-bransch" aria-live="polite"></p>
+      </fieldset>
+
+      <!-- Fråga 3 -->
+      <div class="boka-step" data-step="3" hidden>
+        <label class="boka-q" for="f-mejl">Er mejladress?</label>
+        <input class="boka-input" id="f-mejl" type="email" inputmode="email" autocomplete="email"
+               autocapitalize="off" spellcheck="false" enterkeyhint="next"
+               aria-describedby="boka-count err-mejl" aria-invalid="false" />
+        <p class="boka-error" id="err-mejl" aria-live="polite"></p>
+      </div>
+
+      <!-- Fråga 4 -->
+      <div class="boka-step" data-step="4" hidden>
+        <label class="boka-q" for="f-telefon">Ert telefonnummer?</label>
+        <input class="boka-input" id="f-telefon" type="tel" inputmode="tel" autocomplete="tel"
+               enterkeyhint="next"
+               aria-describedby="boka-count err-telefon" aria-invalid="false" />
+        <p class="boka-error" id="err-telefon" aria-live="polite"></p>
+      </div>
+
+      <!-- Sista steget: sammanfattning -->
+      <div class="boka-step" data-step="5" hidden>
+        <h2 class="boka-q" id="boka-sum-title" tabindex="-1">Stämmer det här?</h2>
+        <dl class="boka-summary">
+          <div><dt>Företag</dt><dd id="sum-foretag"></dd><button type="button" class="boka-edit" data-goto="1" aria-label="Ändra företag">Ändra</button></div>
+          <div><dt>Bransch</dt><dd id="sum-bransch"></dd><button type="button" class="boka-edit" data-goto="2" aria-label="Ändra bransch">Ändra</button></div>
+          <div><dt>Mejl</dt><dd id="sum-mejl"></dd><button type="button" class="boka-edit" data-goto="3" aria-label="Ändra mejladress">Ändra</button></div>
+          <div><dt>Telefon</dt><dd id="sum-telefon"></dd><button type="button" class="boka-edit" data-goto="4" aria-label="Ändra telefonnummer">Ändra</button></div>
+        </dl>
+
+        <!-- Vanligt läge (CAL_LANK i assets/boka.js är ifylld): knappen går till Cal.com med svaren ifyllda. -->
+        <div class="boka-final" id="boka-final-cal" hidden>
+          <p class="boka-next-note">Ni kommer vidare till vår bokningssida hos Cal.com. Där väljer ni en tid och skriver ert namn.</p>
+          <button type="button" class="btn-primary boka-go" id="boka-go-cal">Välj tid i kalendern
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- RESERVLÄGE (CAL_LANK i assets/boka.js är tom): i stället för kalendern öppnas ett mejl
+             till otto@jomarketingsolutions.se med svaren i texten. Försvinner av sig själv när länken fylls i. -->
+        <div class="boka-final" id="boka-final-mejl" hidden>
+          <p class="boka-next-note">Bokningskalendern är på väg. Så länge kan ni skicka svaren till oss med mejl, så återkommer vi med en tid.</p>
+          <button type="button" class="btn-primary boka-go" id="boka-go-mejl">Skicka svaren med mejl
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="boka-alt">Fungerar inte knappen? Skriv direkt till <code>otto@jomarketingsolutions.se</code></p>
+        </div>
+      </div>
+
+      <div class="boka-actions" id="boka-actions">
+        <button type="button" class="btn-ghost boka-back" id="boka-back" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Tillbaka</button>
+        <button type="submit" class="btn-primary boka-nextbtn" id="boka-next">Nästa
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <span class="boka-enter" id="boka-enter" aria-hidden="true">eller tryck Enter</span>
+      </div>
+
+      <p class="boka-privacy" id="boka-privacy">Svaren skickas bara vidare till bokningssidan hos Cal.com. Vi sparar dem inte här.
+        <a href="integritetspolicy.html">Läs vår integritetspolicy</a>.</p>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="22" height="22" />JO Marketing Solutions</a>
+        <p class="footer-tagline">Digital strategi, varumärke och analys för lokala och växande företag.</p>
+        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Skriv upp dig på <a href="https://turbinable.com" target="_blank" rel="noopener">turbinable.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>Sidor</h3>
+        <ul class="footer-links">
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
+          <li><a href="plattformar.html">Plattformar</a></li>
+          <li><a href="exempel.html">Exempel</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="boka.html" aria-current="page">Boka möte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Läs mer</h3>
+        <ul class="footer-links">
+          <li><a href="vanliga-fragor.html">Vanliga frågor</a></li>
+          <li><a href="sociala-medier-kalmar.html">Sociala medier i Kalmar</a></li>
+          <li><a href="google-profil-kalmar.html">Google-profil i Kalmar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Kontakt</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:otto@jomarketingsolutions.se">otto@jomarketingsolutions.se</a></li>
+          <li><a href="https://www.instagram.com/jomarketingsolutions/" target="_blank" rel="me noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/people/JO-Marketing-Solutions/61595153663352/" target="_blank" rel="me noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@jo.marketing.solutions" target="_blank" rel="me noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> JO Marketing Solutions · Jansson &amp; Lindgren Marketing AB · Org.nr 559612-8248</div>
+    <div class="footer-legal">
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="anvandarvillkor.html">Användarvillkor</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="cookies.html" data-andra-samtycke>Ändra val för statistik</a>
+    </div>
+    <p class="footer-mark" aria-hidden="true">JO Marketing Solutions</p>
+  </div>
+</footer>
+
+</body>
+</html>

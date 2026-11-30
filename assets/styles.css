@@ -62,7 +62,6 @@ body::before{
   pointer-events:none;
   z-index:2;
   opacity:.035;
-  mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -126,24 +125,114 @@ a{ color:inherit; }
 /* legacy-anchor + sticky-nav overlap fix */
 section[id]{ scroll-margin-top:5.5rem; }
 
-/* ---------- nav ---------- */
-/* only the logo stays: it floats top-left over the page */
+/* ---------- top bar (every page) ----------
+   At the top of the page: a full-width bar with the logo, the links and a small "Boka möte" button.
+   Once you scroll it tucks inward into a narrower, rounded bar that stays with you (idea from Turbinable's header).
+   Only transform and opacity move, so it never makes the page reflow while scrolling. site.js toggles .is-scrolled
+   and runs the menu button on small screens. */
 .nav{
   position:fixed; top:0; left:0; right:0; z-index:40;
-  pointer-events:none;
+  /* how far the logo and the right-hand group move inward when the bar tucks in */
+  --shift:0px;
 }
-.nav .brand{
-  pointer-events:auto;
-  padding:.35rem .9rem .35rem .35rem; border-radius:99px;
-  background:rgba(238,238,235,.72);
-  backdrop-filter:blur(10px) saturate(1.1);
-  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+@media (min-width:1080px){ .nav{ --shift:calc((min(100vw, var(--maxw)) - 1056px) / 2); } }
+/* the full-width bar at the top */
+.nav::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:rgba(240,238,233,.94); border-bottom:1px solid var(--line);
+  transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
+}
+.nav.is-scrolled::before{ opacity:0; transform:scaleX(.97); }
+.nav-bar{
+  --pad:1.75rem;
+  position:relative; max-width:var(--maxw); margin:0 auto; padding:.6rem var(--pad);
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+/* the rounded bar is drawn behind the content and only fades and scales in */
+.nav-bar::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  /* the same gap round the round button on the right as above and below it (concentric pills), and the same
+     gap left of the logo as above it; --pad is the bar's side padding, equal to the content's (.wrap) */
+  top:.3rem; bottom:.3rem; left:calc(var(--pad) + var(--shift) - .65rem); right:calc(var(--pad) + var(--shift) - .3rem);
+  border-radius:99px; background:#FBFAF7; border:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -22px rgba(22,21,20,.45);
+  opacity:0; transform:scale(1.03, 1.15);
+  transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
+}
+.nav.is-scrolled .nav-bar{ transform:translateY(.45rem); }
+.nav.is-scrolled .nav-bar::before{ opacity:1; transform:none; }
+.nav .brand, .nav-right{ transition:transform .5s cubic-bezier(.22,1,.36,1); }
+.nav.is-scrolled .brand{ transform:translateX(var(--shift)); }
+.nav.is-scrolled .nav-right{ transform:translateX(calc(var(--shift) * -1)); }
+.nav .brand{ min-height:44px; flex:none; }
+.nav-right{ display:flex; align-items:center; gap:.5rem; }
+.nav-links ul{ list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:.15rem; }
+.nav-links a{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; border-radius:99px;
+  color:var(--ink-soft); text-decoration:none; font-size:.9375rem; font-weight:500; white-space:nowrap;
+  transition:color .2s ease, background-color .2s ease;
+}
+.nav-links a[aria-current="page"]{ color:var(--ink); background:rgba(22,21,20,.06); font-weight:600; }
+.nav-cta{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 1.15rem; margin-left:.4rem;
+  border-radius:99px; background:var(--ink); color:var(--paper);
+  font-size:.9375rem; font-weight:600; text-decoration:none; white-space:nowrap;
+  transition:background-color .2s ease, transform .2s cubic-bezier(.22,1,.36,1);
+}
+.nav-toggle{
+  display:none; place-items:center; width:44px; height:44px; padding:0; flex:none;
+  border:1px solid var(--line); border-radius:99px; background:var(--panel); color:var(--ink); cursor:pointer;
+}
+.nav-toggle-bars, .nav-toggle-bars::before{
+  display:block; width:18px; height:2px; border-radius:2px; background:currentColor;
+  transition:transform .25s cubic-bezier(.22,1,.36,1), translate .25s cubic-bezier(.22,1,.36,1);
+}
+.nav-toggle-bars{ position:relative; translate:0 -3px; }
+.nav-toggle-bars::before{ content:""; position:absolute; left:0; top:0; translate:0 6px; }
+.nav.open .nav-toggle-bars{ translate:0 0; transform:rotate(45deg); }
+.nav.open .nav-toggle-bars::before{ translate:0 0; transform:rotate(-90deg); }
+@media (hover:hover) and (pointer:fine){
+  .nav-links a:hover{ color:var(--ink); background:rgba(22,21,20,.05); }
+  .nav-cta:hover{ background:var(--pers-ink, #B53D22); color:#fff; }
+  .nav-toggle:hover{ border-color:var(--ink-faint); }
+}
+.nav-cta:active{ transform:scale(.97); }
+.nav a:focus-visible, .nav-toggle:focus-visible{ outline:2.5px solid var(--ink); outline-offset:3px; }
+
+/* small screens: logo, "Boka möte" and a menu button; the links open in a panel under the bar */
+@media (max-width:959px){
+  .nav-toggle{ display:grid; }
+  .nav-links{
+    position:absolute; top:calc(100% + .35rem); left:.75rem; right:.75rem;
+    padding:.5rem; border-radius:20px; background:#FBFAF7; border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(22,21,20,.45);
+    opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition:opacity .2s ease, transform .25s cubic-bezier(.22,1,.36,1), visibility 0s linear .25s;
+  }
+  .nav.open .nav-links{ opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+  .nav-links ul{ flex-direction:column; align-items:stretch; gap:.1rem; }
+  .nav-links a{ display:flex; min-height:48px; padding:0 1rem; border-radius:14px; font-size:1.05rem; font-weight:600; color:var(--ink); }
+  .nav-cta{ margin-left:0; }
+  /* no sideways shift here, so the panel is placed against the whole bar and not the button group */
+  .nav.is-scrolled .brand, .nav.is-scrolled .nav-right{ transform:none; }
+}
+@media (max-width:420px){
+  /* same side padding as the page content, so the logo lines up with the headline under it */
+  .nav-bar{ gap:.4rem; }
+  .nav .brand{ font-size:.875rem; gap:.4rem; }
+  .nav .brand img{ width:1.6rem; height:1.6rem; }
+  .nav-cta{ padding:0 .7rem; font-size:.85rem; }
+  .nav-right{ gap:.3rem; }
+}
+@media (max-width:389px){
+  .nav-bar{ --pad:.9rem; }
+}
+@media (max-width:369px){ .nav .brand{ font-size:0; gap:0; } }
+@media (prefers-reduced-motion:reduce){
+  .nav::before, .nav-bar, .nav-bar::before, .nav .brand, .nav-right, .nav-links, .nav-toggle-bars, .nav-toggle-bars::before{ transition:none; }
 }
 main > section:first-child{ padding-top:6.5rem; }
-.nav .wrap{
-  display:flex; align-items:center; justify-content:space-between;
-  padding-top:.95rem; padding-bottom:.95rem;
-}
 .brand{
   display:flex; align-items:center; gap:.6rem;
   font-family:'Space Grotesk', sans-serif;
@@ -154,76 +243,6 @@ main > section:first-child{ padding-top:6.5rem; }
   color:inherit;
 }
 .brand img{ width:2.05rem; height:2.05rem; display:block; border-radius:6px; }
-
-.nav-toggle{
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:.28rem;
-  width:2.75rem; height:2.75rem;
-  border:1px solid var(--line); border-radius:8px;
-  background:var(--panel);
-  cursor:pointer;
-}
-.nav-toggle .bar{
-  display:block; width:1.1rem; height:2px; background:var(--ink);
-  transition:transform .25s ease-in-out, opacity .25s ease-in-out;
-}
-.nav.open .nav-toggle .bar:nth-child(1){ transform:translateY(6px) rotate(45deg); }
-.nav.open .nav-toggle .bar:nth-child(2){ opacity:0; }
-.nav.open .nav-toggle .bar:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
-@media (prefers-reduced-motion:reduce){ .nav-toggle .bar{ transition:none; } }
-
-.navlinks{
-  display:none; flex-direction:column; gap:0;
-  list-style:none; margin:0; padding:.5rem 0;
-  position:absolute; top:100%; left:0; right:0;
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 20px 40px -30px var(--shadow-strong);
-}
-.nav.open .navlinks{ display:flex; transition:opacity .2s cubic-bezier(.23,1,.32,1), transform .2s cubic-bezier(.23,1,.32,1); }
-@starting-style{ .nav.open .navlinks{ opacity:0; transform:translateY(-8px); } }
-@media (prefers-reduced-motion:reduce){ .nav.open .navlinks{ transition:opacity .2s ease; } }
-.navlinks li{ display:block; }
-.navlinks a{
-  display:block;
-  text-decoration:none; color:var(--ink-soft);
-  font-size:.95rem; font-weight:500;
-  padding:.85rem 1.75rem;
-  transition:color .2s ease, background .2s ease;
-}
-.navlinks a:hover, .navlinks a:focus-visible{ color:var(--ink); background:var(--panel); }
-.navlinks a[aria-current="page"]{ color:var(--ink); font-weight:600; }
-.navlinks-cta{ padding:.5rem 1.75rem .3rem; }
-.navlinks-cta .btn-primary{ width:100%; justify-content:center; }
-
-.nav-cta{
-  display:none;
-  font-family:'Geist';
-  font-size:.88rem; font-weight:600;
-  color:#fff;
-  background:var(--ink);
-  padding:.62rem 1.2rem;
-  border-radius:99px;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:background .2s ease, transform .2s cubic-bezier(.22,1,.36,1);
-}
-
-@media (min-width:820px){
-  .nav-cta{ display:inline-flex; align-items:center; }
-  .nav-toggle{ display:none; }
-  .navlinks li.navlinks-cta{ display:none; }
-  .navlinks{
-    display:flex; flex-direction:row; align-items:center; gap:2.1rem;
-    position:static; background:none; border:0; box-shadow:none; padding:0;
-  }
-  .navlinks a{ padding:.8rem 0; }
-  .navlinks a[aria-current="page"]{ position:relative; }
-  .navlinks a[aria-current="page"]::after{
-    content:""; position:absolute; left:0; right:0; bottom:-.25rem;
-    height:2px; background:var(--accent); border-radius:2px;
-  }
-}
 
 /* ---------- hero (start page only) ---------- */
 .hero{ padding:4.5rem 0 4.5rem; overflow:hidden; position:relative; }
@@ -574,7 +593,7 @@ section{ padding:4.25rem 0; position:relative; }
   font-family:'Space Grotesk', sans-serif; font-size:1.2rem; color:var(--accent);
   flex:none;
 }
-.faq details[open] summary::after{ content:"–"; }
+.faq details[open] summary::after{ content:"−"; }
 .faq details p{ margin-top:.8rem; color:var(--ink-soft); font-size:.94rem; line-height:1.6; }
 /* the answer settles in on open; closing stays instant */
 .faq details[open] p, .longform[open] .longform-body{ animation:detailsIn .2s cubic-bezier(.23,1,.32,1); }
@@ -630,7 +649,12 @@ footer{
 .footer-grid{
   display:grid; grid-template-columns:1fr; gap:2.4rem;
 }
-@media (min-width:700px){ .footer-grid{ grid-template-columns:1.3fr 1fr 1fr; } }
+@media (min-width:700px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (min-width:1000px){ .footer-grid{ grid-template-columns:1.4fr 1fr 1fr 1fr; } }
+.footer-turbinable{ margin-top:1.1rem; max-width:34ch; font-size:.875rem; line-height:1.55; color:var(--ink-soft); }
+.footer-turbinable a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.footer-turbinable a:hover{ color:var(--pers-ink, #B53D22); }
+.footer-links a[aria-current="page"], .footer-legal a[aria-current="page"]{ color:var(--ink); }
 .footer-grid .brand{ font-size:.95rem; color:var(--ink-soft); margin-bottom:.6rem; }
 .footer-grid .brand img{ width:1.4rem; height:1.4rem; }
 .footer-tagline{ font-size:.85rem; color:var(--ink-faint); line-height:1.5; max-width:32ch; }
@@ -695,7 +719,7 @@ footer{
 }
 .longform summary::-webkit-details-marker{ display:none; }
 .longform summary::after{ content:"+"; color:var(--accent); font-size:1.3rem; line-height:1; }
-.longform[open] summary::after{ content:"–"; }
+.longform[open] summary::after{ content:"−"; }
 .longform-body p{ margin-top:.95rem; color:var(--ink-soft); font-size:.96rem; line-height:1.7; }
 .case-link{
   display:inline-flex; align-items:center; gap:.35rem;
@@ -878,7 +902,6 @@ body.dark .cookie-bar{ background:#1b1b1e; border:1px solid #2a2a2e; }
 /* hover effects only on devices with a real pointer, so a tap on a touch screen
    doesn't leave a card or button stuck in its hover state */
 @media (hover:hover) and (pointer:fine){
-  .nav-cta:hover{ background:var(--accent); transform:translateY(-1px); }
   .btn-primary:hover{ background:var(--ink-soft); transform:translateY(-2px); }
   .btn-ghost:hover{ border-color:var(--ink); background:var(--panel); transform:translateY(-2px); }
   .service:hover{ border-color:var(--ink); transform:translateY(-6px); box-shadow:0 24px 44px -24px var(--shadow-strong); }
@@ -901,7 +924,7 @@ body.dark .cookie-bar{ background:#1b1b1e; border:1px solid #2a2a2e; }
 }
 @media (min-width:900px) and (hover:hover) and (pointer:fine){ .tier.featured:hover{ transform:translateY(-12px); } }
 /* press feedback; after the hover rules so it wins while hovering */
-.nav-cta:active, .btn-primary:active, .btn-ghost:active{ transform:scale(.97); transition-duration:.16s; }
+.btn-primary:active, .btn-ghost:active{ transform:scale(.97); transition-duration:.16s; }
 .chip:active{ transform:scale(.97); transition-duration:.16s; }
 .period-opt:active{ transform:scale(.97); }
 
@@ -1262,21 +1285,32 @@ html.lenis, html.lenis body{ height:auto; }
 /* theme "Moln och persimon": Pantone's 2026 Cloud Dancer as the page, near-black ink, one persimmon accent.
    Every page except the 3D start page uses it (body class "cloud"); the shared rules below read these tokens. */
 body.cloud{
-  --paper:#F0EEE9; --panel:#FFFFFF; --ink:#161514; --ink-soft:#57534C; --ink-faint:#6E6A62;
+  --paper:#F0EEE9; --panel:#FFFFFF; --ink:#161514; --ink-soft:#57534C; --ink-faint:#66625A;
   --line:#DEDAD1; --accent:#161514; --accent-ink:#F0EEE9; --accent-soft:#E6E2D9;
   --shadow:rgba(22,21,20,.06); --shadow-strong:rgba(22,21,20,.14);
   /* persimmon: --pers for shapes and big text, --pers-ink where it must be readable as small text */
   --pers:#E2573A; --pers-ink:#B53D22;
+  /* paper grain: a tiny grey noise tile, laid over the stone paper and the sand bands */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.075'/%3E%3C/svg%3E");
   background:var(--paper); color:var(--ink); color-scheme:light;
 }
+/* the grain sits in the backdrop (under the text), not over the whole page */
+body.cloud::before{ display:none; }
 
-/* ---------- backdrop (in the spirit of Linear and Vercel): light from above and
-   two slow warm glows (persimmon and sand). It is fixed and only moves with transforms, so it costs nothing while scrolling. ---------- */
+/* ---------- backdrop: stone paper with a fine grain, and a very faint light from above.
+   No coloured glows (design pass 2026-11-30): the page should look like a real, still surface. ---------- */
 .l-backdrop{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.l-backdrop::after{
+  content:""; position:absolute; inset:0;
+  background-image:var(--grain); background-size:160px 160px;
+  opacity:.07;
+}
 .l-beam{
   position:absolute; left:50%; top:-35vh; width:130vw; height:100vh; translate:-50% 0;
-  background:radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,255,255,.85), rgba(255,255,255,.25) 45%, transparent 72%);
+  background:radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,255,255,.4), rgba(255,255,255,.1) 45%, transparent 72%);
 }
+.l-aura{ display:none; }
 .l-aura{ position:absolute; width:60vmax; height:60vmax; border-radius:50%; will-change:transform; }
 .l-aura.a1{ left:-22vmax; top:10vh; background:radial-gradient(circle, rgba(232,93,63,.15), transparent 62%); animation:aura1 26s ease-in-out infinite alternate; }
 .l-aura.a2{ right:-24vmax; bottom:-20vmax; background:radial-gradient(circle, rgba(194,165,140,.28), transparent 62%); animation:aura2 32s ease-in-out infinite alternate; }
@@ -1286,15 +1320,36 @@ body.cloud{
 /* the backdrop is injected by site.js on every "cloud" page (index.html has it in its HTML) */
 .cloud main, .cloud footer{ position:relative; z-index:1; }
 .cloud .page-hero::before{ display:none; }
-.cloud .nav .brand{ background:rgba(255,255,255,.75); border:1px solid var(--line); color:var(--ink);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-.cloud .endmenu-grid .arrow{ color:var(--pers); }
-.cloud .price-perks svg, .cloud .perk svg{ color:var(--pers); }
+/* one accent: persimmon only on things you can click (hover) and the odd key word or number.
+   Ticks, arrows, step numbers and dots are ink or grey. */
+.cloud .endmenu-grid .arrow{ color:var(--ink-faint); }
+.cloud .price-perks svg, .cloud .perk svg{ color:var(--ink-soft); }
+.cloud .price-card, .cloud .tier.featured{ background:var(--panel); }
+.cloud .contact-card::before{ display:none; }
+.cloud .contact-mail a{ color:var(--ink); text-underline-offset:3px; }
+@media (hover:hover) and (pointer:fine){ .cloud .contact-mail a:hover, .cloud .case-link:hover{ color:var(--pers-ink); border-color:var(--pers-ink); } }
+/* "Riktig kund, annat namn": its own tag, so a real customer never shares a label with the made-up examples */
+.real-tag{
+  display:inline-flex; align-items:center; gap:.45rem; margin:0 0 1rem;
+  padding:.3rem .75rem; border-radius:99px; border:1px solid var(--ink);
+  font-size:var(--fs-small, .875rem); font-weight:600; color:var(--ink); letter-spacing:0;
+}
+.real-tag::before{ content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--ink); }
+.cloud .case-tag.is-real{ background:var(--ink); color:var(--paper); }
+.cloud .case-tag.is-made-up{ background:transparent; border:1px dashed var(--ink-faint); color:var(--ink-soft); }
+/* small visible note under pictures from the made-up example companies */
+.ph-cap{ margin-top:1rem; text-align:center; font-size:var(--fs-small, .875rem); color:var(--ink-faint); }
+figure.ph-visual{ margin:0; }
+.contact-actions .case-link{ margin-top:0; }
+/* plain text links inside running text */
+.om-turbinable a, .tj-more a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.tj-more{ color:var(--ink-soft); max-width:60ch; line-height:1.6; }
+@media (hover:hover) and (pointer:fine){ .om-turbinable a:hover, .tj-more a:hover{ color:var(--pers-ink); } }
 .cloud .btn-primary:hover{ background:var(--pers-ink); color:#fff; }
 .cloud .cookie-bar .btn-primary:hover{ background:var(--pers-ink); }
 /* the film popup stays a dark card; only its tag follows the persimmon accent */
 .cloud .jo-news-tag{ color:#B8B3A9; }
-.cloud .jo-news-tag::before{ background:var(--pers); }
+.cloud .jo-news-tag::before{ background:#B8B3A9; }
 /* the page you are on is tinted in the end menu; its number keeps enough contrast on the tint */
 .cloud .endmenu-grid a[aria-current="page"] .num{ color:var(--ink-soft); }
 
@@ -1306,12 +1361,10 @@ body.cloud{
 }
 .cloud .band::before{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:
-    radial-gradient(55% 70% at 100% 35%, rgba(226,87,58,.08), transparent 60%),
-    radial-gradient(45% 70% at 0% 65%, rgba(194,165,140,.22), transparent 60%),
-    #E9E3D7;
-  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%);
-  mask-image:linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%);
+  /* plain sand with the same grain as the page; only the outer edge softens a little */
+  background:var(--grain-soft) 0 0 / 160px 160px, #EAE5DB;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 /* the bands already separate sections, so the thin divider lines go */
 .cloud .hr{ display:none; }
@@ -1328,9 +1381,9 @@ body.cloud{
 .flow-steps li:not(:last-child)::after{
   content:"→"; position:absolute; z-index:1; right:-1rem; top:2.2rem;
   width:2rem; height:2rem; border-radius:50%; display:grid; place-items:center;
-  background:var(--paper); border:1px solid var(--line); color:var(--pers-ink); font-size:.95rem;
+  background:var(--paper); border:1px solid var(--line); color:var(--ink-soft); font-size:.95rem;
 }
-.flow-num{ display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--pers-ink); color:#fff; font-weight:600; }
+.flow-num{ display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:600; }
 .flow-steps h3{ margin:1.1rem 0 .45rem; font-size:1.25rem; }
 .flow-steps p{ margin:0; color:var(--ink-soft); line-height:1.6; }
 @media (max-width:760px){
@@ -1342,18 +1395,6 @@ body.cloud{
 /* =========================================================================
    Polish pass (2026-10-23), light theme only
    ========================================================================= */
-
-/* ---------- top bar: a plain bar in the page colour instead of a floating pill over the text ---------- */
-.cloud .nav{
-  pointer-events:auto;
-  background:rgba(240,238,233,.96);
-  transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
-}
-.cloud .nav.is-scrolled{ box-shadow:0 1px 0 rgba(22,21,20,.06), 0 12px 24px -20px rgba(22,21,20,.25); }
-.cloud .nav.is-hidden{ transform:translateY(-100%); }
-.cloud .nav .wrap{ padding-top:.75rem; padding-bottom:.75rem; }
-.cloud .nav .brand{ padding:0; background:none; border:0; border-radius:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-@media (prefers-reduced-motion:reduce){ .cloud .nav{ transition:none; } }
 
 /* ---------- type: two faces (Space Grotesk for headings and big numbers, Geist for text) and six sizes ---------- */
 body.cloud{
@@ -1455,7 +1496,7 @@ body.cloud{
 .ph-price-amount span{ font-size:.32em; letter-spacing:0; color:var(--ink-soft); margin-left:.25rem; }
 .ph-price ul{ list-style:none; margin:1.6rem 0 0; padding:0; display:grid; gap:.6rem; }
 .ph-price li{ display:flex; gap:.6rem; align-items:baseline; font-size:var(--fs-body, 1.0625rem); }
-.ph-price li::before{ content:"✓"; color:var(--pers-ink, #B53D22); font-weight:700; }
+.ph-price li::before{ content:"✓"; color:var(--ink-soft); font-weight:700; }
 
 /* Kontakt: how fast we answer, set big */
 .ph-big{ text-align:left; }
@@ -1470,3 +1511,61 @@ body.cloud{
   .ph-big-num{ font-size:clamp(5.5rem, 26vw, 8rem); }
 }
 @media (prefers-reduced-motion:reduce){ .ph-film img, .ph-play{ transition:none; } }
+
+/* samtycke */
+/* ---------- samtyckesruta för besöksstatistik (byggs av site.js) ----------
+   Liten ruta nere till vänster. Låser inte sidan. "Neka alla" och "Acceptera alla"
+   har exakt samma stil, storlek och färg. På mobil ligger den ovanför chattknappen. */
+.samtycke{
+  --s-panel:var(--panel, #fff); --s-ink:var(--ink, #161514); --s-soft:var(--ink-soft, #57534C);
+  --s-line:var(--line, #DEDAD1); --s-btn:var(--ink, #161514); --s-btn-ink:var(--paper, #F0EEE9);
+  position:fixed; left:1rem; bottom:1rem; z-index:95;
+  width:min(25rem, calc(100vw - 2rem));
+  box-sizing:border-box;
+  padding:1rem 1.1rem 1.1rem;
+  background:var(--s-panel); color:var(--s-ink);
+  border:1px solid var(--s-line); border-radius:16px;
+  box-shadow:0 24px 50px -24px rgba(22,21,20,.35);
+  font-family:'Geist', -apple-system, 'Segoe UI', sans-serif;
+  opacity:0; transform:translateY(10px);
+  transition:opacity .25s ease, transform .25s cubic-bezier(.22,1,.36,1);
+}
+.samtycke.show{ opacity:1; transform:none; }
+.samtycke-rubrik{
+  margin:0 0 .35rem; font:600 1rem/1.3 'Space Grotesk', 'Geist', sans-serif; letter-spacing:-.01em; color:var(--s-ink);
+}
+.samtycke-text{ margin:0; font-size:.86rem; line-height:1.5; color:var(--s-soft); }
+.samtycke-text a{ color:var(--s-ink); text-decoration:underline; text-underline-offset:2px; }
+.samtycke-knappar{ display:flex; gap:.6rem; margin-top:.85rem; }
+.samtycke-knapp{
+  flex:1 1 0; min-width:0; min-height:2.75rem;
+  padding:.6rem .8rem; border-radius:99px;
+  background:var(--s-btn); color:var(--s-btn-ink);
+  border:1px solid var(--s-btn);
+  font:600 .9rem/1.2 'Geist', -apple-system, 'Segoe UI', sans-serif;
+  cursor:pointer;
+  transition:transform .16s cubic-bezier(.23,1,.32,1);
+}
+.samtycke-knapp:active{ transform:scale(.97); }
+.samtycke-knapp:focus-visible, .samtycke-text a:focus-visible{
+  outline:3px solid var(--pers, #E2573A); outline-offset:3px;
+}
+@media (min-width:561px){
+  /* på dator: nere till höger, ovanför chattknappen, så att texten i hero inte täcks */
+  .samtycke{ left:auto; right:1rem; bottom:5rem; }
+}
+@media (max-width:560px){
+  /* ovanför chattknappen, så att de aldrig ligger på varandra */
+  .samtycke{ left:.75rem; right:.75rem; width:auto; bottom:4.25rem; padding:.85rem .95rem .95rem; }
+  .samtycke-text{ font-size:.82rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  .samtycke, .samtycke.show{ transform:none; transition:opacity .15s linear; }
+  .samtycke-knapp, .samtycke-knapp:active{ transition:none; transform:none; }
+}
+/* lanseringsrutan (news.js) är modal; samtyckesrutan väntar bakom och kommer tillbaka när den stängs */
+html:has(.jo-launch[open]) .samtycke{ visibility:hidden; }
+/* nyhetsrutan nere till vänster väntar tills samtyckesrutan är besvarad */
+body:has(.samtycke.show) .jo-news{ opacity:0; pointer-events:none; visibility:hidden; }
+/* long booking label on small screens: a full-width button with the text centred */
+@media (max-width:600px){ .contact-actions .btn-primary{ width:100%; justify-content:center; text-align:center; } }
