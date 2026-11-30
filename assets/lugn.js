@@ -1,5 +1,5 @@
-// Start page (index.html): the start phone straightens as you scroll away, the wall of
-// posts drifts while its phone steps through the five posts, and the numbers count up with the scroll.
+// Start page (index.html): the start phone straightens as you scroll away, the second phone steps
+// through the real customer's five posts, the gallery columns drift a little, and the numbers count up.
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -70,7 +70,6 @@
 
     var html = steps.map(function (st, i) {
       var d = st.dataset;
-      var comments = parseInt(d.comments, 10) || 0;
       return '<div class="ig-view' + (i === 0 ? ' is-on' : '') + '">' + statusHtml +
         '<div class="ig-post-head">' + avatarHtml + 'studio.i.kalmar</div>' +
         '<img class="ig-photo" src="' + esc(d.src) + '" alt="" />' +
@@ -93,21 +92,47 @@
     };
     show(0);
 
-    // the wall is held still while you scroll through it: the columns drift (CSS reads --wp)
-    // and the phone moves on to the next post every fifth of the way
+    // the stage is held still while you scroll through it; the phone moves on to the next post every fifth of the way
     var wall = document.querySelector('[data-wall]');
     if (wall) {
       var updateWall = function () {
         var r = wall.getBoundingClientRect();
         var span = Math.max(1, wall.offsetHeight - window.innerHeight);
         var p = Math.max(0, Math.min(1, -r.top / span));
-        if (!reduceMotion) wall.style.setProperty('--wp', p.toFixed(4));
         show(Math.min(steps.length - 1, Math.floor(p * steps.length)));
       };
       onScroll(updateWall);
       window.addEventListener('resize', updateWall);
       updateWall();
     }
+  }
+
+  // ---------- gallery: the four columns move a little in opposite directions while it is on screen.
+  // One transform per column (four elements), only while visible, and not at all on small screens
+  // (there the gallery is a sideways strip) or for visitors who prefer less motion. ----------
+  var gal = document.querySelector('[data-gal]');
+  if (gal && !reduceMotion && window.IntersectionObserver) {
+    var galCols = Array.prototype.slice.call(gal.querySelectorAll('.l-gal-col'));
+    var wide = window.matchMedia('(min-width: 821px)');
+    var galOn = false;
+    var drift = function () {
+      if (!galOn) return;
+      if (!wide.matches) { galCols.forEach(function (c) { c.style.transform = ''; }); return; }
+      var r = gal.getBoundingClientRect();
+      var vh = window.innerHeight;
+      // -1 when the wall's middle is a screen below centre, +1 when it is a screen above
+      var p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / ((vh + r.height) / 2)));
+      galCols.forEach(function (c) {
+        var dir = parseFloat(c.getAttribute('data-dir')) || 1;
+        c.style.transform = 'translate3d(0,' + (p * dir * -44).toFixed(1) + 'px,0)';
+      });
+    };
+    new IntersectionObserver(function (entries) {
+      galOn = entries[0].isIntersecting;
+      if (galOn) drift();
+    }, { rootMargin: '100px 0px' }).observe(gal);
+    onScroll(drift);
+    window.addEventListener('resize', drift);
   }
 
   // ---------- numbers count up with the scroll ----------
