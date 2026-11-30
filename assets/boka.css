@@ -1,0 +1,157 @@
+/* Bokningsformuläret (boka.html): en fråga i taget, sajtens vanliga stil.
+   Enda accentfärgen är persimon (--pers), och bara i förloppsstapeln och den valda branschen. */
+
+.boka{
+  min-height:100vh; min-height:100svh;
+  display:flex; align-items:center;
+  padding:6.5rem 0 4.5rem;
+}
+.boka > .wrap{ width:100%; max-width:42rem; }
+
+.boka-title{
+  font-size:clamp(1.25rem, .9vw + 1rem, 1.6rem);
+  line-height:1.2; letter-spacing:-.015em;
+  color:var(--ink-soft); font-weight:500;
+  max-width:28ch;
+}
+.boka-sub{ margin-top:.45rem; color:var(--ink-faint); font-size:var(--fs-small, .875rem); }
+.boka-noscript{ margin-top:2rem; font-size:var(--fs-lead, 1.1875rem); line-height:1.55; }
+.boka-noscript a{ font-weight:600; }
+
+.boka-form[hidden], .boka-step[hidden], .boka-final[hidden], .boka-actions [hidden]{ display:none !important; }
+
+/* ---------- förlopp ---------- */
+.boka-progress{ margin-top:2.4rem; }
+.boka-count{ font-size:var(--fs-small, .875rem); color:var(--ink-soft); font-weight:500; font-variant-numeric:tabular-nums; }
+.boka-bar{ margin-top:.55rem; height:4px; border-radius:99px; background:var(--line); overflow:hidden; }
+.boka-bar span{
+  display:block; height:100%; width:25%; border-radius:inherit; background:var(--pers);
+  transition:width .4s cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------- en fråga ---------- */
+.boka-step{ margin:2.2rem 0 0; padding:0; border:0; min-width:0; }
+.boka-step.is-in{ animation:bokaIn .32s cubic-bezier(.22,1,.36,1) both; }
+@keyframes bokaIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+.boka-q{
+  display:block; padding:0; margin:0;
+  font-family:'Space Grotesk', 'Geist', sans-serif; font-weight:600;
+  font-size:clamp(2rem, 3.2vw + 1.1rem, 3.25rem);
+  line-height:1.04; letter-spacing:-.03em; color:var(--ink);
+  text-wrap:balance;
+}
+.boka-q:focus{ outline:none; }
+/* rubriken i sista steget får fokus av skriptet (för skärmläsare); den är ingen knapp, så ingen ram */
+.boka-q:focus, .boka-q:focus-visible{ outline:none; }
+
+.boka-input{
+  display:block; width:100%; margin-top:1.6rem;
+  font:inherit; font-size:1.375rem; line-height:1.3; color:var(--ink);
+  min-height:3.75rem; padding:.9rem 1.15rem;
+  background:var(--panel); border:1.5px solid var(--line); border-radius:16px;
+  box-shadow:0 18px 40px -30px var(--shadow-strong);
+  transition:border-color .2s ease, box-shadow .2s ease;
+  -webkit-appearance:none; appearance:none;
+}
+.boka-input:hover{ border-color:#C9C4B9; }
+.boka-input:focus{ outline:none; border-color:var(--ink); box-shadow:0 0 0 4px rgba(22,21,20,.1); }
+.boka-input[aria-invalid="true"]{ border-color:#A3271B; }
+.boka-input[aria-invalid="true"]:focus{ box-shadow:0 0 0 4px rgba(163,39,27,.14); }
+
+.boka-error{ margin-top:.7rem; color:#A3271B; font-weight:500; line-height:1.45; }
+.boka-error:empty{ margin:0; }
+.boka-error:not(:empty)::before{
+  content:"!"; display:inline-grid; place-items:center; width:1.25rem; height:1.25rem; margin-right:.5rem;
+  border-radius:50%; background:#A3271B; color:#fff; font-size:.8rem; font-weight:700; vertical-align:.08em;
+}
+
+/* ---------- branschknapparna: riktiga radioknappar, stora ytor ---------- */
+.boka-options{ margin-top:1.6rem; display:grid; gap:.6rem; }
+@media (min-width:640px){ .boka-options{ grid-template-columns:1fr 1fr; } }
+.boka-opt{
+  display:flex; align-items:center; gap:.9rem; min-height:3.5rem; padding:.8rem 1.1rem;
+  background:var(--panel); border:1.5px solid var(--line); border-radius:16px;
+  font-size:1.125rem; font-weight:500; cursor:pointer;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.boka-opt:hover{ border-color:#C9C4B9; }
+.boka-opt input{
+  -webkit-appearance:none; appearance:none; flex:none; margin:0;
+  width:1.35rem; height:1.35rem; border-radius:50%; border:1.5px solid var(--ink-faint);
+  display:grid; place-items:center; background:var(--panel); cursor:pointer;
+}
+.boka-opt input::before{
+  content:""; width:.7rem; height:.7rem; border-radius:50%; background:var(--pers);
+  transform:scale(0); transition:transform .18s cubic-bezier(.22,1,.36,1);
+}
+.boka-opt input:checked{ border-color:var(--ink); }
+.boka-opt input:checked::before{ transform:scale(1); }
+.boka-opt input:focus{ outline:none; }
+.boka-opt:has(input:checked){ border-color:var(--ink); }
+.boka-opt:has(input:focus-visible){ outline:2.5px solid var(--ink); outline-offset:3px; }
+/* äldre webbläsare utan :has() får ringen på själva rundeln */
+@supports not selector(:has(*)){ .boka-opt input:focus-visible{ outline:2.5px solid var(--ink); outline-offset:3px; } }
+.boka-step[aria-invalid="true"] .boka-opt{ border-color:#D9A39C; }
+
+/* ---------- knappar ---------- */
+.boka-actions{ margin-top:1.9rem; display:flex; align-items:center; gap:.75rem 1rem; flex-wrap:wrap; }
+.boka-actions .btn-primary, .boka-actions .btn-ghost, .boka-go{ min-height:3.25rem; font-size:1.0625rem; }
+.boka-actions .btn-primary{ padding:.9rem 1.7rem; }
+button.btn-ghost{ background:transparent; font-family:inherit; cursor:pointer; }
+.boka-enter{ font-size:var(--fs-small, .875rem); color:var(--ink-faint); }
+@media not all and (hover:hover) and (pointer:fine){ .boka-enter{ display:none; } }
+
+/* ---------- sista steget ---------- */
+.boka-summary{ margin:1.5rem 0 0; padding:0; border-top:1px solid var(--line); }
+.boka-summary > div{
+  display:grid; grid-template-columns:6.5rem minmax(0, 1fr) auto; align-items:center; gap:.2rem 1rem;
+  padding:.35rem 0; border-bottom:1px solid var(--line);
+}
+.boka-summary dt{ color:var(--ink-soft); font-size:var(--fs-small, .875rem); }
+.boka-summary dd{ margin:0; font-weight:500; overflow-wrap:anywhere; }
+.boka-edit{
+  min-height:2.75rem; min-width:2.75rem; padding:0 .6rem; border:0; background:none; cursor:pointer;
+  font:inherit; font-size:var(--fs-small, .875rem); color:var(--ink-soft);
+  text-decoration:underline; text-underline-offset:3px;
+}
+.boka-edit:hover{ color:var(--ink); }
+@media (max-width:420px){
+  .boka-summary > div{ grid-template-columns:minmax(0, 1fr) auto; }
+  .boka-summary dt{ grid-column:1; padding-top:.5rem; }
+  .boka-summary dd{ grid-column:1; padding-bottom:.4rem; }
+  .boka-edit{ grid-column:2; grid-row:1 / span 2; }
+}
+.boka-final{ margin-top:1.8rem; }
+.boka-next-note{ color:var(--ink-soft); line-height:1.55; max-width:46ch; }
+.boka-go{ margin-top:1.2rem; padding:1rem 1.8rem; }
+.boka-alt{ margin-top:1rem; font-size:var(--fs-small, .875rem); color:var(--ink-faint); }
+.boka-alt code{ font-family:inherit; color:var(--ink); }
+
+/* ---------- integritetsraden ---------- */
+.boka-privacy{
+  margin-top:3rem; padding-top:1.1rem; border-top:1px solid var(--line);
+  font-size:var(--fs-small, .875rem); line-height:1.55; color:var(--ink-soft); max-width:52ch;
+}
+.boka-privacy a{ color:var(--ink); text-underline-offset:2px; }
+.boka-privacy a, .boka-noscript a{ display:inline-block; min-height:1.5rem; }
+
+/* ---------- mobil: frågan högt upp, så att tangentbordet inte täcker knappen ---------- */
+@media (max-width:640px){
+  .boka{ align-items:flex-start; padding-top:4.75rem; padding-bottom:3rem; }
+  .boka-title{ font-size:1.15rem; }
+  .boka-progress{ margin-top:1.25rem; }
+  .boka-step{ margin-top:1.25rem; }
+  .boka-q{ font-size:clamp(1.9rem, 8vw, 2.4rem); }
+  .boka-input{ margin-top:1.2rem; }
+  .boka-options{ margin-top:1.1rem; gap:.45rem; }
+  .boka-opt{ min-height:3rem; padding:.55rem 1rem; font-size:1.0625rem; }
+  .boka-actions{ margin-top:1.2rem; }
+  .boka-actions .btn-primary{ flex:1 1 auto; justify-content:center; }
+  .boka-go{ width:100%; justify-content:center; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .boka-step.is-in{ animation:none; }
+  .boka-bar span, .boka-opt input::before, .boka-input, .boka-opt{ transition:none; }
+}
