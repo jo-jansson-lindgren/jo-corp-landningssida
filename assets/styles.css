@@ -1344,7 +1344,7 @@ figure.ph-visual{ margin:0; }
 .cloud .cookie-bar .btn-primary:hover{ background:var(--pers-ink); }
 /* the film popup stays a dark card; only its tag follows the persimmon accent */
 .cloud .jo-news-tag{ color:#B8B3A9; }
-.cloud .jo-news-tag::before{ background:var(--pers); }
+.cloud .jo-news-tag::before{ background:#B8B3A9; }
 /* the page you are on is tinted in the end menu; its number keeps enough contrast on the tint */
 .cloud .endmenu-grid a[aria-current="page"] .num{ color:var(--ink-soft); }
 

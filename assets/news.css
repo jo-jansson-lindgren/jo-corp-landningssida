@@ -91,7 +91,7 @@ body:has(.cookie-bar.show) .jo-news{ opacity:0; pointer-events:none; visibility:
 @media (hover:hover) and (pointer:fine){
   .jo-news-close:hover{ background:rgba(255,255,255,.1); color:#fff; }
   .jo-news-thumb:hover img{ transform:scale(1.06); }
-  .jo-news .btn-primary:hover, .jo-film-bar .btn-primary:hover{ background:var(--accent,#3b3bff); color:#fff; }
+  .jo-news .btn-primary:hover, .jo-film-bar .btn-primary:hover{ background:var(--accent); color:#fff; }
   .jo-film-close:hover{ background:rgba(0,0,0,.7); }
 }
 

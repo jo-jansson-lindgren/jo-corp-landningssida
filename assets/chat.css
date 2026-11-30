@@ -64,7 +64,7 @@
 .jo-chat-msg{ animation:jo-chat-msg-in .2s cubic-bezier(.23,1,.32,1); }
 @keyframes jo-chat-msg-in{ from{ opacity:0; transform:translateY(6px); } }
 .jo-chat-msg.bot{ align-self:flex-start; background:var(--panel,#fff); color:var(--ink,#161314); border:1px solid var(--line,#e9e2d6); border-bottom-left-radius:4px; }
-.jo-chat-msg.user{ align-self:flex-end; background:var(--accent,#3b3bff); color:var(--accent-ink,#fff); border-bottom-right-radius:4px; }
+.jo-chat-msg.user{ align-self:flex-end; background:var(--accent); color:var(--accent-ink,#fff); border-bottom-right-radius:4px; }
 .jo-chat-msg.typing{ color:var(--ink-faint,#786f64); }
 .jo-chat-msg.typing::after{ content:'…'; animation:jo-chat-dots 1.2s steps(4,end) infinite; }
 @keyframes jo-chat-fade-in{ from{ opacity:0; } }
@@ -72,11 +72,11 @@
 
 .jo-chat-chips{ display:flex; flex-wrap:wrap; gap:.4rem; }
 .jo-chat-chips button{
-  background:var(--accent-soft,#ecebff); color:var(--accent,#3b3bff);
+  background:var(--accent-soft); color:var(--accent);
   border:1px solid transparent; border-radius:99px; padding:.5rem .8rem; min-height:2.5rem;
   font-family:inherit; font-weight:600; font-size:.85rem; line-height:1.2; cursor:pointer;
 }
-@media (hover:hover) and (pointer:fine){ .jo-chat-chips button:hover{ border-color:var(--accent,#3b3bff); } }
+@media (hover:hover) and (pointer:fine){ .jo-chat-chips button:hover{ border-color:var(--accent); } }
 
 .jo-chat-form{
   display:flex; gap:.5rem; padding:.7rem; border-top:1px solid var(--line,#e9e2d6); background:var(--panel,#fff);
@@ -86,7 +86,7 @@
   padding:.6rem .75rem; font:inherit; color:inherit; min-height:2.75rem; max-height:6rem;
 }
 .jo-chat-form button{
-  background:var(--accent,#3b3bff); color:var(--accent-ink,#fff); border:0; border-radius:12px;
+  background:var(--accent); color:var(--accent-ink,#fff); border:0; border-radius:12px;
   padding:0 1rem; font-family:inherit; font-weight:600; font-size:.9rem; line-height:1; cursor:pointer; min-height:2.75rem;
 }
 .jo-chat-form button:disabled{ opacity:.5; cursor:default; }
@@ -95,7 +95,7 @@
   padding:.45rem .8rem .6rem; background:var(--panel,#fff); font-size:.74rem; line-height:1.4;
   color:var(--ink-faint,#786f64);
 }
-.jo-chat-foot a{ color:var(--accent,#3b3bff); }
+.jo-chat-foot a{ color:var(--accent); }
 
 @media (max-width:520px){
   .jo-chat-panel{ right:0; bottom:0; width:100vw; height:min(36rem, 85vh); border-radius:20px 20px 0 0; }

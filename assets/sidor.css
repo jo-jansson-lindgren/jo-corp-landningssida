@@ -18,7 +18,8 @@
 @media (min-width:900px){ .tiers.tiers-2{ grid-template-columns:repeat(2,1fr); max-width:52rem; } }
 
 /* the question list gets the same width as running text */
-.faq-page{ max-width:52rem; }
+.faq-page{ max-width:52rem; margin-inline:auto; }
+.faq-page + p, .band .wrap > .faq-page ~ *{ max-width:52rem; margin-inline:auto; }
 /* open marker: a minus sign instead of a dash */
 .faq details[open] summary::after{ content:"\2212"; }
 

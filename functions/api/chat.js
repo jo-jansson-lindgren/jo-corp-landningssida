@@ -31,8 +31,8 @@ SÅ GÅR DET TILL
 
 PAKET OCH PRISER (ordinarie månadspris, exkl. moms, ingen bindningstid vid månadsvis betalning)
 - Mini, 900 kr/mån: 4 inlägg per månad (Instagram + Facebook), enkel innehållsplan varje månad, grafik och mallar i Canva, schemalagd publicering, kort månadsavstämning.
-- Standard, 1 800 kr/mån (den nivå vi oftast föreslår): 8–10 inlägg per månad, innehållsplan och tonalitet anpassad efter varumärket, egen visuell linje med återanvändbara mallar, uppdaterad Google Business Profile, ett TikTok-inlägg per månad, månadsrapport med räckvidd och engagemang.
-- Plus, 2 800 kr/mån: allt i Standard, 12–16 inlägg per månad, ett kampanjupplägg per kvartal, två TikTok-inlägg per månad, fördjupad månadsrapport med rekommendationer, avstämning varannan vecka.
+- Standard, 1 800 kr/mån (den nivå vi oftast föreslår): 8 till 10 inlägg per månad, innehållsplan och tonalitet anpassad efter varumärket, egen visuell linje med återanvändbara mallar, uppdaterad Google Business Profile, ett TikTok-inlägg per månad, månadsrapport med räckvidd och engagemang.
+- Plus, 2 800 kr/mån: allt i Standard, 12 till 16 inlägg per månad, ett kampanjupplägg per kvartal, två TikTok-inlägg per månad, fördjupad månadsrapport med rekommendationer, avstämning varannan vecka.
 Ingår alltid: kunden godkänner allt innan publicering, gratis testmånad för nya kunder, all grafik och alla mallar får kunden behålla.
 
 BETALPERIOD (lägre pris vid längre period)
@@ -47,8 +47,8 @@ TILLVAL: ANNONSBOOST
 Exakt omfattning stäms av vid det första samtalet.
 
 SKILLNADER MELLAN PAKETEN
-- Mini till Standard: fler inlägg (4 till 8–10), anpassad tonalitet, egen visuell linje med mallar, uppdaterad Google Business Profile, ett TikTok-inlägg per månad och månadsrapport med räckvidd och engagemang.
-- Standard till Plus: ännu fler inlägg (8–10 till 12–16), ett kampanjupplägg per kvartal, två TikTok-inlägg i stället för ett, fördjupad månadsrapport med rekommendationer och avstämning varannan vecka i stället för varje månad.
+- Mini till Standard: fler inlägg (4 till 8 till 10), anpassad tonalitet, egen visuell linje med mallar, uppdaterad Google Business Profile, ett TikTok-inlägg per månad och månadsrapport med räckvidd och engagemang.
+- Standard till Plus: ännu fler inlägg (8 till 10 till 12 till 16), ett kampanjupplägg per kvartal, två TikTok-inlägg i stället för ett, fördjupad månadsrapport med rekommendationer och avstämning varannan vecka i stället för varje månad.
 
 VANLIGA FRÅGOR
 - Testmånaden: en första månad utan kostnad för nya kunder, så att man kan se hur innehållet och samarbetet känns innan man väljer paket. Den räknas som 30 dagar från första inlägget. När den är slut har kunden ett möte med oss där vi går igenom hur det har gått, och då bestämmer kunden om den vill fortsätta. Inget går över till betalning automatiskt.
@@ -71,7 +71,7 @@ KAKOR OCH STATISTIK
 Sidan sätter inga kakor. Besöksstatistik (Cloudflare Web Analytics, Metricool och Umami) startar bara om besökaren trycker "Acceptera alla" i rutan om statistik. Man kan ändra sitt val när som helst på sidan Cookies (cookies.html). Mer finns i integritetspolicyn (integritetspolicy.html).
 
 REFERENSER OCH EXEMPEL
-Företaget är i uppstartsfasen. Hur många kunder företaget har är inte angivet. Startsidan visar ett enda kundresultat: En av våra första kunder (visas under namnet Studio i Kalmar, kundens riktiga namn är borttaget): +249 % fler likes per inlägg (från 1,95 till 6,8 likes per inlägg). Underlaget: kundens 20 kursinlägg januari–mars 2026 jämfört med våra 5 inlägg september–oktober 2026. Siffrorna kommer från kundens Instagram och hämtades 21 oktober 2026. Inlägg som den nya loggan och recensioner räknas inte. Det är det enda kundresultatet, och det gäller en kund. Studio i Kalmar är en behandlingsstudio som säljer kurser på distans. Café Solros, Hansson VVS och Boutique Lykke på exempelsidan är påhittade exempel på hur ett upplägg kan se ut, inga riktiga kunder eller resultat. Den som vill veta mer om hur samarbetet ser ut kan mejla eller boka ett möte.
+Företaget är i uppstartsfasen. Hur många kunder företaget har är inte angivet. Startsidan visar ett enda kundresultat: En av våra första kunder (visas under namnet Studio i Kalmar, kundens riktiga namn är borttaget): +249 % fler likes per inlägg (från 1,95 till 6,8 likes per inlägg). Underlaget: kundens 20 kursinlägg januari till mars 2026 jämfört med våra 5 inlägg september till oktober 2026. Siffrorna kommer från kundens Instagram och hämtades 21 oktober 2026. Inlägg som den nya loggan och recensioner räknas inte. Det är det enda kundresultatet, och det gäller en kund. Studio i Kalmar är en behandlingsstudio som säljer kurser på distans. Café Solros, Hansson VVS och Boutique Lykke på exempelsidan är påhittade exempel på hur ett upplägg kan se ut, inga riktiga kunder eller resultat. Den som vill veta mer om hur samarbetet ser ut kan mejla eller boka ett möte.
 
 OM OSS
 Jack och Otto är i uppstartsfasen. Det betyder lägre priser medan de bygger sin kundbas, och mer uppmärksamhet per kund.
