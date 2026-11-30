@@ -75,9 +75,7 @@
         '<div class="ig-post-head">' + avatarHtml + 'studio.i.kalmar</div>' +
         '<img class="ig-photo" src="' + esc(d.src) + '" alt="" />' +
         '<div class="ig-actions">' + icons + '</div>' +
-        '<p class="ig-likes">' + esc(d.likes) + ' gillamarkeringar</p>' +
         '<p class="ig-caption"><b>studio.i.kalmar</b>' + esc(d.title) + '</p>' +
-        (comments ? '<p class="ig-sub">Visa alla ' + comments + ' kommentarer</p>' : '') +
         '<p class="ig-sub ig-date">' + esc(d.date) + '</p>' +
         '</div>';
     }).join('');

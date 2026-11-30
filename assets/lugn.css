@@ -53,7 +53,7 @@
 .l-studio::after{
   content:""; position:absolute; inset:0;
   background-image:var(--grain); background-size:160px 160px;
-  opacity:.09; mix-blend-mode:multiply;
+  opacity:.09;
 }
 
 .l-hero h1{

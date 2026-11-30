@@ -165,7 +165,9 @@
   }
 
   // ---------- smooth scrolling (Lenis): the page glides to a stop instead of jumping per wheel step ----------
-  if (!reduceMotion && window.Lenis) {
+  // Avstängt 2026-11-30: mjukskrollen kändes seg på bärbara datorer. Sidan använder webbläsarens vanliga skroll.
+  var MJUK_SKROLL = false;
+  if (MJUK_SKROLL && !reduceMotion && window.Lenis) {
     var lenis = new window.Lenis({
       // lerp: the page keeps easing toward where the wheel points, so several wheel steps blend into one glide
       // (the start page glides a little longer)

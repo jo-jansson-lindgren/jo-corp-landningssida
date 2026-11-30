@@ -62,7 +62,6 @@ body::before{
   pointer-events:none;
   z-index:2;
   opacity:.035;
-  mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -1299,7 +1298,7 @@ body.cloud::before{ display:none; }
 .l-backdrop::after{
   content:""; position:absolute; inset:0;
   background-image:var(--grain); background-size:160px 160px;
-  opacity:.07; mix-blend-mode:multiply;
+  opacity:.07;
 }
 .l-beam{
   position:absolute; left:50%; top:-35vh; width:130vw; height:100vh; translate:-50% 0;
