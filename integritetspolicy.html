@@ -21,8 +21,6 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/chat.js" defer></script>
 <script src="assets/news.js" defer></script>
-  <!-- Metricool besöksstatistik -->
-  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"2c25e3d0df4e8039b9ecde25638a81e6"})});</script>
 </head>
 <body class="cloud">
 
@@ -38,7 +36,7 @@
     <div class="wrap">
       <p class="eyebrow hero-in d1">Integritetspolicy</p>
       <h1 class="hero-in d2">Så hanterar vi dina uppgifter</h1>
-      <p class="sub hero-in d3">Vi samlar inte in mer än vi behöver. Här är exakt vad som händer med dina uppgifter när du besöker sidan eller hör av dig till oss.</p>
+      <p class="sub hero-in d3">Vi samlar inte in mer än vi behöver. Här är vad som händer med dina uppgifter när du besöker sidan, bokar ett möte eller hör av dig till oss.</p>
     </div>
   </section>
 
@@ -47,7 +45,7 @@
   <section>
     <div class="wrap">
       <div class="legal reveal">
-        <p class="updated">Uppdaterad: 15 november 2026</p>
+        <p class="updated">Uppdaterad: 30 november 2026</p>
 
         <div>
           <h2>Vem är ansvarig för dina uppgifter</h2>
@@ -56,43 +54,70 @@
 
         <div>
           <h2>Uppgifter vi samlar in</h2>
-          <p>Den här sidan har inget kontaktformulär som lagrar uppgifter — "Skicka ett mejl" öppnar bara ditt eget mejlprogram. De enda personuppgifter vi får är alltså det du själv väljer att skriva till oss: namn, e-postadress, företagsnamn och innehållet i ditt meddelande.</p>
-          <p>Utöver det samlar sidan in anonym, aggregerad besöksstatistik via Cloudflare Web Analytics, Metricool och Umami (se nedan). Typsnitten ligger på vår egen server, så inga typsnitt hämtas från Google eller andra externa tjänster.</p>
+          <p>Sidan har inget kontaktformulär som sparar uppgifter hos oss. Knappen "Skicka ett mejl" öppnar ditt eget mejlprogram. Mejlar du oss får vi det du själv skriver, till exempel namn, mejladress, företagsnamn och ditt meddelande.</p>
+          <p>Bokar du ett möte via sidan <a href="boka.html">Boka möte</a> fyller du i några uppgifter om ditt företag. Hur det går till står under rubriken Boka möte nedan.</p>
+          <p>Säger du ja till statistik samlar sidan också in besöksstatistik via Cloudflare Web Analytics, Metricool och Umami. Säger du nej, eller inte väljer något, startar ingen statistik. Typsnitten ligger på vår egen server, så inga typsnitt hämtas från Google eller andra tjänster.</p>
+        </div>
+
+        <div>
+          <h2>Boka möte</h2>
+          <p>På sidan Boka möte frågar vi efter företagsnamn, bransch, mejladress och telefonnummer. Svaren sparas inte hos oss och skickas inte till någon statistiktjänst.</p>
+          <p>När du klickar dig vidare skickas svaren med i länken till vår bokningssida hos tjänsten Cal.com. Där väljer du en tid och skriver ditt namn. På Cal.coms sida gäller Cal.coms villkor och <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.coms integritetspolicy</a>.</p>
+          <p>Tills bokningssidan hos Cal.com är på plats fungerar knappen på ett annat sätt: den öppnar ett mejl i ditt eget mejlprogram med svaren ifyllda. Inget skickas förrän du själv skickar mejlet, och då gäller samma sak som när du mejlar oss.</p>
+          <p>Vi använder uppgifterna för att boka mötet och förbereda det. Den rättsliga grunden är att du själv har bett om ett möte innan något avtal finns (artikel 6.1 b i dataskyddsförordningen, åtgärder på din begäran innan ett avtal ingås). Vi har valt den grunden eftersom mötet är något du själv ber om, för att se om ett samarbete passar.</p>
+          <!-- ATT FYLLA I AV JACK: hur länge bokningsuppgifterna sparas hos Cal.com och i JO:s kalender (till exempel "raderas X månader efter mötet om det inte blir något avtal"). Lägg in det som en mening här när Cal.com-kontot finns. -->
+          <!-- ATT FYLLA I AV JACK: om bokningsuppgifter förs över till land utanför EU/EES via Cal.com (och i så fall med vilket skydd, t.ex. EU:s standardavtalsklausuler eller Data Privacy Framework). Kolla i Cal.com-kontots inställningar och deras avtal (DPA). Lägg in det som en mening här. -->
+          <p>Hur länge Cal.com sparar uppgifterna och var de behandlas står i Cal.coms integritetspolicy. Vill du att vi tar bort en bokning eller uppgifter om dig, mejla <a href="mailto:otto@jomarketingsolutions.se">otto@jomarketingsolutions.se</a>.</p>
+        </div>
+
+        <div>
+          <h2>Besöksstatistik, bara med ditt samtycke</h2>
+          <p>Vi använder statistik för att se hur sidan används och vad som behöver bli bättre. Statistiken startar bara om du trycker på "Acceptera alla" i rutan som visas första gången du besöker sidan. Den rättsliga grunden är ditt samtycke (artikel 6.1 a i dataskyddsförordningen). Du kan ta tillbaka ditt samtycke när du vill med knappen "Ändra val för statistik" på sidan <a href="cookies.html">Cookies</a>. Då slutar statistiken direkt.</p>
+          <p>Alla tre tjänsterna får, som en del av själva anropet, din IP-adress och information om din webbläsare (webbläsarsträngen). Vad de får utöver det står nedan. Ingen av dem sätter kakor på sidan.</p>
+          <!-- ATT FYLLA I AV JACK: kontrollera att det finns personuppgiftsbiträdesavtal (DPA) med Cloudflare, Metricool och Umami, och om någon av dem för över uppgifter utanför EU/EES. Lägg i så fall till en mening här. Hur länge statistiken sparas hos respektive tjänst kan också läggas till här. -->
         </div>
 
         <div>
           <h2>Cloudflare Web Analytics</h2>
-          <p>Vi använder Cloudflare Web Analytics för att se ungefär hur många som besöker sidan. Tjänsten sätter inga kakor och skapar ingen unik profil av dig som besökare — den räknar besök i aggregerad form, inte individer.</p>
+          <p>Cloudflare Web Analytics visar oss ungefär hur många som besöker sidan och hur snabbt den laddar. Tjänsten får adressen till sidan du besöker (utan det som står efter frågetecknet), vilken sida du kom ifrån, hur lång tid sidan tar att ladda och vilken webbläsare och version du använder. Cloudflare skriver själva att tjänsten inte använder kakor eller annan lagring i webbläsaren och inte känner igen enskilda besökare med hjälp av IP-adress eller webbläsarsträng. Läs mer i <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflares beskrivning av tjänsten</a> och <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflares integritetspolicy</a>.</p>
         </div>
 
         <div>
           <h2>Metricool</h2>
-          <p>Vi använder också Metricool för att se hur besökare hittar till sidan, till exempel från Instagram eller Facebook. Metricool tar emot vilken sida du besöker, vilken sida du kom ifrån och storleken på ditt webbläsarfönster. Tjänsten sätter inga kakor, sparar ingenting i din webbläsare och ger dig inget unikt id. Din IP-adress används bara för själva anslutningen och sparas inte. Metricool behandlar uppgifterna för vår räkning som personuppgiftsbiträde.</p>
+          <p>Metricool visar oss hur besökare hittar till sidan, till exempel från Instagram eller Facebook. Tjänsten får hela adressen till sidan du besöker, även det som står efter frågetecknet eller #-tecknet i adressen, storleken på ditt webbläsarfönster och vilken sida du kom ifrån. Metricool skriver själva att besöksräknaren inte sätter kakor, inte sparar något i din webbläsare, inte ger dig något unikt id och inte sparar din IP-adress. Metricool skriver också att de behandlar uppgifterna som personuppgiftsbiträde. Läs mer i <a href="https://help.metricool.com/use-of-cookies-in-metricool-v5dg7" target="_blank" rel="noopener">Metricools beskrivning av besöksräknaren</a> och <a href="https://metricool.com/privacy-policy/" target="_blank" rel="noopener">Metricools integritetspolicy</a>.</p>
         </div>
 
         <div>
           <h2>Umami</h2>
-          <p>Vi använder Umami för att se vilka sidor som besöks och vilka knappar som används, till exempel om någon klickar på vår mejladress, väljer ett paket eller öppnar chatten. Umami sätter inga kakor, sparar ingenting i din webbläsare och skapar ingen profil av dig. Vi skickar aldrig det du skriver, bara att en knapp har använts och på vilken sida. Statistiken visas för oss i sammanställd form.</p>
+          <p>Umami visar oss vilka sidor som besöks och vilka knappar som används. Tjänsten får adressen och titeln på sidan du besöker, skärmstorlek, språk i webbläsaren och vilken sida du kom ifrån.</p>
+          <p>Umami får också veta när du klickar på vissa saker: vår mejladress eller ett telefonnummer, ett paket (paketets namn), chattknappen, filmen, knappar som leder till kontaktsidan (knappens text, högst 40 tecken) och länkar till andra webbplatser (bara namnet på webbplatsen, till exempel instagram.com). Skickar du en fråga i chatten får Umami veta att en fråga skickades, men inte vad du skrev. Det du skriver i fält eller i chatten skickas aldrig till Umami.</p>
+          <p>Umami skriver själva att tjänsten inte använder kakor. Läs mer i <a href="https://docs.umami.is/docs/faq" target="_blank" rel="noopener">Umamis vanliga frågor</a> och <a href="https://umami.is/privacy" target="_blank" rel="noopener">Umamis integritetspolicy</a>.</p>
         </div>
 
         <div>
           <h2>Chattassistenten</h2>
-          <p>Sidan har en chattassistent som svarar på frågor om vad vi gör. Det du skriver i chatten skickas till Cloudflare Workers AI, som genererar svaret. Skriv därför inga personuppgifter eller känslig information i chatten. Vi sparar inte konversationen på vår sida. Den ligger kvar i din webbläsares sessionslagring tills du stänger fliken. Svaren skapas av en AI och kan vara fel.</p>
+          <p>Sidan har en chattassistent som svarar på frågor om vad vi gör. Det du skriver i chatten skickas till Cloudflare Workers AI, som skapar svaret. Skriv därför inga personuppgifter eller känslig information i chatten. Vi sparar inte konversationen hos oss. Den ligger kvar i din webbläsares sessionslagring tills du stänger fliken. Svaren skapas av en AI och kan vara fel.</p>
         </div>
 
         <div>
           <h2>Varför vi behandlar dina uppgifter</h2>
-          <p>Om du mejlar oss behandlar vi det du skickar för att kunna svara och ta ett första samtal om ert samarbete. Den rättsliga grunden är berättigat intresse (att kunna besvara en förfrågan du själv har initierat) samt, om ett kundavtal blir av, att fullgöra det avtalet.</p>
+          <p>Om du mejlar oss behandlar vi det du skickar för att kunna svara och ta ett första samtal om ett samarbete. Den rättsliga grunden är berättigat intresse (att kunna svara på en fråga som du själv har skickat). Blir det ett kundavtal är grunden att vi ska kunna fullgöra avtalet. För bokning och statistik står grunden under respektive rubrik ovan.</p>
         </div>
 
         <div>
           <h2>Hur länge vi sparar uppgifter</h2>
-          <p>Mejlkonversationer sparar vi så länge det är relevant för en pågående dialog eller ett kundförhållande, och därefter en rimlig tid enligt bokföringslagens krav om det rör en betalande kund. Hör av dig om du vill att vi raderar tidigare korrespondens.</p>
+          <p>Mejl sparar vi så länge det behövs för en pågående kontakt eller ett kundförhållande. Gäller det en betalande kund sparar vi det som bokföringslagen kräver. Hör av dig om du vill att vi raderar tidigare mejl.</p>
         </div>
 
         <div>
           <h2>Delning med tredje part</h2>
-          <p>Vi säljer aldrig dina uppgifter. De enda utomstående parter som är inblandade är de tekniska leverantörer som driftar sidan (Cloudflare för hosting och statistik, Metricool och Umami för statistik) — ingen av dem används av oss för att identifiera enskilda besökare.</p>
+          <p>Vi säljer aldrig dina uppgifter. De utomstående parter som är inblandade är:</p>
+          <ul>
+            <li><strong>Cloudflare:</strong> driftar sidan och chattassistenten, och står för statistik om du säger ja.</li>
+            <li><strong>Metricool och Umami:</strong> statistik, bara om du säger ja.</li>
+            <li><strong>Cal.com:</strong> bokningssidan för möten, när du själv klickar dig vidare dit från sidan Boka möte.</li>
+          </ul>
+          <p>Vi använder ingen av dem för att ta reda på vem en enskild besökare är.</p>
         </div>
 
         <div>
@@ -164,6 +189,5 @@
   </div>
 </footer>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1da19df595b94cac81930ecb394a876e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
