@@ -25,3 +25,16 @@
 
 /* a four-digit price stays on one line in the hero box */
 .ph-price-long .ph-price-amount{ white-space:nowrap; font-size:clamp(2.6rem, 4.4vw, 4.2rem); }
+
+/* guide pages (guider/): a comparison table and plain lists inside the long text */
+.guide ul, .guide ol{ margin:0 0 1rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:.55rem; color:var(--ink-soft); line-height:1.6; }
+.guide a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.guide a:hover{ color:var(--accent); }
+.guide-table-wrap{ overflow-x:auto; margin:1rem 0 1.2rem; border:1px solid var(--line); border-radius:14px; background:var(--card, #fff); }
+.guide-table{ width:100%; min-width:34rem; border-collapse:collapse; font-size:.95rem; line-height:1.45; }
+.guide-table th, .guide-table td{ text-align:left; padding:.8rem 1rem; border-bottom:1px solid var(--line); vertical-align:top; font-weight:400; color:var(--ink-soft); }
+.guide-table thead th{ font-size:.8rem; letter-spacing:.02em; color:var(--ink-faint); }
+.guide-table tbody th{ color:var(--ink); font-weight:600; }
+.guide-table tbody tr:last-child th, .guide-table tbody tr:last-child td{ border-bottom:0; }
+.guide-table tbody tr:first-child th, .guide-table tbody tr:first-child td{ background:rgba(0,0,0,.03); }
+.guide p + p, .guide ul + p, .guide ol + p, .guide .guide-table-wrap + p{ margin-top:.85rem; }
