@@ -21,8 +21,6 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/chat.js" defer></script>
 <script src="assets/news.js" defer></script>
-  <!-- Metricool besöksstatistik -->
-  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"2c25e3d0df4e8039b9ecde25638a81e6"})});</script>
 </head>
 <body class="cloud">
 
@@ -38,7 +36,7 @@
     <div class="wrap">
       <p class="eyebrow hero-in d1">Cookiepolicy</p>
       <h1 class="hero-in d2">Kakor på den här sidan</h1>
-      <p class="sub hero-in d3">Kort sagt: vi sätter inga spårande kakor. Här är exakt vad sidan faktiskt gör.</p>
+      <p class="sub hero-in d3">Kort sagt: sidan sätter inga kakor. Statistik startar bara om du säger ja. Här är exakt vad sidan gör.</p>
     </div>
   </section>
 
@@ -47,31 +45,52 @@
   <section>
     <div class="wrap">
       <div class="legal reveal">
-        <p class="updated">Uppdaterad: 18 oktober 2026</p>
+        <p class="updated">Uppdaterad: 30 november 2026</p>
 
         <div>
           <h2>Vad är kakor</h2>
-          <p>Kakor (cookies) är små textfiler som sparas i din webbläsare, ofta för att komma ihåg inställningar eller spåra besök mellan sidor.</p>
+          <p>Kakor (cookies) är små textfiler som sparas i din webbläsare. De används ofta för att komma ihåg inställningar eller för att följa besök mellan sidor. Statistik behövs inte för att sidan ska fungera. Därför frågar vi dig först.</p>
         </div>
 
         <div>
-          <h2>Kakor vi faktiskt använder</h2>
-          <p>Den här sidan sätter inga egna kakor. Vi har ingen inloggning, inget kundkonto och ingen annonsspårning som skulle kräva det.</p>
+          <h2>Inga kakor</h2>
+          <p>Den här sidan sätter inga kakor. Vi har ingen inloggning, inget kundkonto och ingen annonsspårning.</p>
+        </div>
+
+        <div>
+          <h2>Statistik, bara om du säger ja</h2>
+          <p>Första gången du besöker sidan visas en ruta med två knappar: "Neka alla" och "Acceptera alla". Ingen statistik startar innan du har tryckt på "Acceptera alla". Trycker du på "Neka alla" laddas ingen statistik alls.</p>
+          <p>Säger du ja startar tre tjänster. Alla tre får, som en del av själva anropet, din IP-adress och information om din webbläsare (webbläsarsträngen). Utöver det tar de emot följande:</p>
           <ul>
-            <li><strong>Cloudflare Web Analytics</strong> — kakfri besöksstatistik. Räknar sidvisningar i aggregerad form utan att sätta någon kaka eller skapa en profil av dig.</li>
-            <li><strong>Metricool</strong> — kakfri besöksstatistik. Skickar vilken sida du besöker, vilken sida du kom ifrån och fönsterstorlek. Sparar ingenting i din webbläsare och ger dig inget unikt id.</li>
-            <li><strong>Umami</strong> — kakfri statistik över sidvisningar och vilka knappar som används (t.ex. mejllänken eller paketval). Sparar ingenting i din webbläsare och skickar aldrig det du skriver.</li>
+            <li><strong>Cloudflare Web Analytics:</strong> adressen till sidan du besöker (utan det som står efter frågetecknet), vilken sida du kom ifrån, hur lång tid sidan tar att ladda och vilken webbläsare och version du använder. Cloudflare skriver att tjänsten inte använder kakor eller annan lagring i webbläsaren (<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflares egen beskrivning</a>).</li>
+            <li><strong>Metricool:</strong> hela adressen till sidan du besöker, även det som står efter frågetecknet eller #-tecknet i adressen, storleken på ditt webbläsarfönster och vilken sida du kom ifrån. Metricool skriver att besöksräknaren inte sätter kakor, inte sparar något i din webbläsare och inte ger dig något unikt id (<a href="https://help.metricool.com/use-of-cookies-in-metricool-v5dg7" target="_blank" rel="noopener">Metricools egen beskrivning</a>).</li>
+            <li><strong>Umami:</strong> adressen och titeln på sidan du besöker, skärmstorlek, språk i webbläsaren och vilken sida du kom ifrån. Umami får också veta vilka knappar och externa länkar du klickar på, till exempel mejladressen, ett paket eller chattknappen. För knappar som leder till kontaktsidan skickas knappens text (högst 40 tecken). För externa länkar skickas bara namnet på sidan du går till, till exempel instagram.com. Skickar du en fråga i chatten får Umami veta att en fråga skickades, men inte vad du skrev. Det du skriver i fält eller i chatten skickas aldrig till Umami. Umami skriver att tjänsten inte använder kakor (<a href="https://docs.umami.is/docs/faq" target="_blank" rel="noopener">Umamis egen beskrivning</a>).</li>
+          </ul>
+          <p>Mer om vad som händer med uppgifterna står i vår <a href="integritetspolicy.html">integritetspolicy</a>.</p>
+        </div>
+
+        <div>
+          <h2>Det här sparas i din webbläsare</h2>
+          <p>Sidan sparar några små uppgifter i din webbläsare. Det är inte kakor, utan så kallad lokal lagring (<code class="mono">localStorage</code> och <code class="mono">sessionStorage</code>). Uppgifterna stannar i din webbläsare och skickas inte till oss eller till någon annan.</p>
+          <ul>
+            <li><code class="mono">jo-cookie-consent</code>: ditt val om statistik (ja eller nej) och datumet då du valde. Det behövs för att vi ska kunna respektera ditt val, så det kräver inget samtycke.</li>
+            <li><code class="mono">jo-news-seen</code>: att du har stängt vår nyhetsruta eller öppnat filmen i den, så att rutan inte visas igen.</li>
+            <li><code class="mono">jo-turbinable-seen</code>: att du har stängt eller använt rutan om Turbinable, så att den inte visas igen. Rutan visas bara under lanseringen.</li>
+            <li><code class="mono">jo-chat-history</code>: din chatt med vår AI-assistent, bara om du skriver något i chatten. Den ligger i <code class="mono">sessionStorage</code> och försvinner när du stänger fliken.</li>
           </ul>
         </div>
 
         <div>
-          <h2>Lokal lagring i din webbläsare</h2>
-          <p>Vi sparar en enda liten uppgift lokalt i din webbläsare (inte en kaka, utan så kallad <code class="mono">localStorage</code>): att du har sett och stängt kakbannern. Den skickas aldrig till oss eller till någon tredje part.</p>
+          <h2>Ändra ditt val</h2>
+          <p>Du kan ändra dig när du vill. Ändrar du från ja till nej slutar statistiken direkt och sidan laddas om utan statistik.</p>
+          <p data-samtycke-status></p>
+          <p><button type="button" class="btn-primary" data-andra-samtycke>Ändra val för statistik</button></p>
+          <p>Har du sagt nej frågar vi igen efter 6 månader. Har du sagt ja frågar vi igen efter 12 månader. Du kan också rensa lokal lagring för den här sidan i din webbläsares inställningar. Då visas rutan igen nästa gång.</p>
         </div>
 
         <div>
-          <h2>Hantera dina inställningar</h2>
-          <p>Eftersom vi inte sätter spårande kakor finns inget att stänga av i vår tjänst. Vill du ändå rensa lokal lagring kan du göra det i din webbläsares inställningar.</p>
+          <h2>Boka möte hos Cal.com</h2>
+          <p>Bokningssidan för möten ligger hos tjänsten Cal.com. Vi bäddar inte in något från Cal.com på våra sidor. Cal.com laddas först när du själv klickar dig vidare dit. På Cal.coms sida kan Cal.com använda egna kakor enligt sina egna regler. Läs mer i <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.coms integritetspolicy</a>.</p>
         </div>
 
         <div>
@@ -143,6 +162,5 @@
   </div>
 </footer>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1da19df595b94cac81930ecb394a876e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

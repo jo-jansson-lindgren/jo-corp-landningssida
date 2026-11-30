@@ -291,47 +291,133 @@
     if (a.getAttribute('data-page') === here) a.setAttribute('aria-current', 'page');
   });
 
-  // ---------- cookie notice ----------
-  // Cloudflare Web Analytics, Metricool and Umami are cookie-free (no personal data stored), and the
-  // fonts are served from our own domain. We still show a short, honest notice with
-  // a link to the full cookie policy, and remember the choice so it only shows once.
-  window.joAfterTour(function () { try {
-    var CONSENT_KEY = 'jo-cookie-consent';
-    var already = window.localStorage.getItem(CONSENT_KEY);
-    if (!already) {
-      var bar = document.createElement('div');
-      bar.className = 'cookie-bar';
-      bar.setAttribute('role', 'region');
-      bar.setAttribute('aria-label', 'Om kakor på den här webbplatsen');
-      bar.innerHTML =
-        '<p>Vi använder inga spårande kakor. Sidan använder bara kakfri besöksstatistik (Cloudflare Web Analytics, Metricool och Umami). ' +
-        '<a href="cookies.html">Läs mer i vår cookiepolicy</a>.</p>' +
-        '<div class="cookie-bar-actions">' +
-        '<button type="button" class="btn-primary" data-cookie-accept>Jag förstår</button>' +
-        '</div>';
-      document.body.appendChild(bar);
-      window.setTimeout(function () { bar.classList.add('show'); }, 500);
-      bar.querySelector('[data-cookie-accept]').addEventListener('click', function () {
-        try { window.localStorage.setItem(CONSENT_KEY, 'acknowledged'); } catch (e) {}
-        bar.classList.remove('show');
-        window.setTimeout(function () { bar.remove(); }, 500);
+  // ---------- samtycke till besöksstatistik ----------
+  // Ingen statistik (Cloudflare Web Analytics, Metricool, Umami) laddas förrän besökaren har
+  // tryckt "Acceptera alla". Valet sparas i localStorage under CONSENT_KEY som
+  // {"val":"ja"|"nej","datum":"ÅÅÅÅ-MM-DD"}. Att spara valet är nödvändigt och kräver inget samtycke.
+  // Gamla värdet "acknowledged" (från den tidigare rutan) räknas som inget val.
+  // Ett nej gäller i 6 månader och ett ja i 12 månader, sedan frågar rutan igen (står i cookies.html).
+  var CONSENT_KEY = 'jo-cookie-consent';
+  var CONSENT_DAYS = { nej: 182, ja: 365 };
+  var CF_TOKEN = '1da19df595b94cac81930ecb394a876e';
+  var METRICOOL_HASH = '2c25e3d0df4e8039b9ecde25638a81e6';
+  // Website ID från Umami (Settings → Websites → Edit). Tomt = Umami är av.
+  var UMAMI_ID = 'abd0c4ee-d6bd-4f78-8da4-59212f03ae7c';
+  var consentNow = null; // valet på den här sidvisningen, även om localStorage inte går att använda
+  var statsStarted = false;
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function readConsent() {
+    if (consentNow) return consentNow;
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(CONSENT_KEY) || 'null');
+      if (!saved || (saved.val !== 'ja' && saved.val !== 'nej')) return null;
+      var when = new Date(saved.datum + 'T00:00:00');
+      if (isNaN(when.getTime())) return null;
+      var days = (Date.now() - when.getTime()) / 86400000;
+      if (days > CONSENT_DAYS[saved.val]) return null;
+      return saved.val;
+    } catch (e) { return null; }
+  }
+  function saveConsent(val) {
+    consentNow = val;
+    try { window.localStorage.setItem(CONSENT_KEY, JSON.stringify({ val: val, datum: today() })); } catch (e) {}
+  }
+
+  function addScript(src, attrs, onload) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.defer = true;
+    Object.keys(attrs || {}).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+    if (onload) s.onload = onload;
+    document.head.appendChild(s);
+  }
+  // Körs bara efter ett ja (nu eller sparat tidigare).
+  function startStats() {
+    if (statsStarted) return;
+    statsStarted = true;
+    addScript('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: CF_TOKEN }) });
+    addScript('https://tracker.metricool.com/resources/be.js', null, function () {
+      try { window.beTracker.t({ hash: METRICOOL_HASH }); } catch (e) {}
+    });
+    if (UMAMI_ID) {
+      addScript('https://cloud.umami.is/script.js', {
+        'data-website-id': UMAMI_ID,
+        'data-domains': 'jomarketingsolutions.se,www.jomarketingsolutions.se'
       });
     }
-  } catch (e) {
-    // localStorage unavailable (private browsing etc.) — fail silently, no banner.
-  } });
-
-  // ---------- Umami: cookie-free visit + click statistics ----------
-  // Paste the Website ID from Umami (Settings → Websites → Edit) below. Empty = Umami is off.
-  var UMAMI_ID = 'abd0c4ee-d6bd-4f78-8da4-59212f03ae7c';
-  if (UMAMI_ID) {
-    var um = document.createElement('script');
-    um.defer = true;
-    um.src = 'https://cloud.umami.is/script.js';
-    um.setAttribute('data-website-id', UMAMI_ID);
-    um.setAttribute('data-domains', 'jomarketingsolutions.se,www.jomarketingsolutions.se');
-    document.head.appendChild(um);
+    startClickTracking();
   }
+
+  var box = null;
+  function statusText() {
+    var c = readConsent();
+    if (c === 'ja') return 'Ditt val just nu: du har sagt ja till statistik.';
+    if (c === 'nej') return 'Ditt val just nu: du har sagt nej till statistik.';
+    return 'Ditt val just nu: du har inte valt något, så ingen statistik är igång.';
+  }
+  function showStatus() {
+    document.querySelectorAll('[data-samtycke-status]').forEach(function (el) { el.textContent = statusText(); });
+  }
+  function closeBox() {
+    if (!box) return;
+    var b = box;
+    box = null;
+    b.classList.remove('show');
+    window.setTimeout(function () { b.remove(); }, 300);
+  }
+  function choose(val) {
+    var before = readConsent();
+    saveConsent(val);
+    closeBox();
+    showStatus();
+    if (val === 'ja') { startStats(); return; }
+    // Från ja till nej: ladda om sidan så att inga statistikskript finns kvar.
+    if (statsStarted || before === 'ja') window.location.reload();
+  }
+  function openBox(focusIt) {
+    if (box) { if (focusIt) box.querySelector('button').focus(); return; }
+    box = document.createElement('div');
+    box.className = 'samtycke';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'false');
+    box.setAttribute('aria-labelledby', 'samtycke-rubrik');
+    box.setAttribute('aria-describedby', 'samtycke-text');
+    box.innerHTML =
+      '<h2 class="samtycke-rubrik" id="samtycke-rubrik">Får vi räkna besöken?</h2>' +
+      '<p class="samtycke-text" id="samtycke-text">Vi vill se hur sidan används, till exempel vilka sidor som läses och vilka knappar som klickas på. ' +
+      'Det gör vi med tre statistiktjänster: Cloudflare, Metricool och Umami. Inget av det startar om du inte säger ja. ' +
+      '<a href="cookies.html">Läs mer om statistiken</a>.</p>' +
+      '<div class="samtycke-knappar">' +
+      '<button type="button" class="samtycke-knapp" data-samtycke="nej">Neka alla</button>' +
+      '<button type="button" class="samtycke-knapp" data-samtycke="ja">Acceptera alla</button>' +
+      '</div>';
+    box.querySelectorAll('[data-samtycke]').forEach(function (btn) {
+      btn.addEventListener('click', function () { choose(btn.getAttribute('data-samtycke')); });
+    });
+    // först i sidan, så att rutan nås med första Tab-trycket
+    document.body.insertBefore(box, document.body.firstChild);
+    // två bildrutor så att övergången hinner starta
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
+      if (box) box.classList.add('show');
+      if (box && focusIt) box.querySelector('button').focus();
+    }); });
+  }
+
+  // "Ändra val för statistik": cookies.html och sidfoten
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-andra-samtycke]') : null;
+    if (!t) return;
+    e.preventDefault();
+    openBox(true);
+  });
+
+  if (readConsent() === 'ja') startStats();
+  else if (!readConsent()) openBox(false);
+  showStatus();
 
   // Sends a named event to Umami. Never sends what people type — only which button was used and where.
   function track(name, data) {
@@ -350,33 +436,36 @@
     return 'innehåll';
   }
 
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target : null;
-    if (!t) return;
+  // Klickstatistik till Umami. Kopplas på först i startStats(), alltså efter ett ja.
+  function startClickTracking() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target : null;
+      if (!t) return;
 
-    if (t.closest('.jo-chat-launcher')) { track('Chatt öppnad', { sida: page() }); return; }
-    if (t.closest('[data-news-open]')) { track('Film spelad', { sida: page() }); return; }
+      if (t.closest('.jo-chat-launcher')) { track('Chatt öppnad', { sida: page() }); return; }
+      if (t.closest('[data-news-open]')) { track('Film spelad', { sida: page() }); return; }
 
-    var a = t.closest('a[href]');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
+      var a = t.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
 
-    if (href.indexOf('mailto:') === 0) {
-      track('Mejl-klick', { sida: page(), plats: placeOf(a) });
-    } else if (href.indexOf('tel:') === 0) {
-      track('Ring-klick', { sida: page(), plats: placeOf(a) });
-    } else if (a.closest('.tier')) {
-      var tierName = a.closest('.tier').querySelector('.tier-name');
-      track('Paket valt', { paket: tierName ? tierName.textContent.trim() : 'okänt' });
-    } else if (/kontakt\.html/.test(href) && a.matches('.btn-primary, .btn-ghost, .nav-cta')) {
-      track('Knapp till kontakt', { sida: page(), plats: placeOf(a), text: a.textContent.trim().slice(0, 40) });
-    } else if (/^https?:/.test(href) && a.hostname !== location.hostname) {
-      track('Extern länk', { till: a.hostname, sida: page() });
-    }
-  });
+      if (href.indexOf('mailto:') === 0) {
+        track('Mejl-klick', { sida: page(), plats: placeOf(a) });
+      } else if (href.indexOf('tel:') === 0) {
+        track('Ring-klick', { sida: page(), plats: placeOf(a) });
+      } else if (a.closest('.tier')) {
+        var tierName = a.closest('.tier').querySelector('.tier-name');
+        track('Paket valt', { paket: tierName ? tierName.textContent.trim() : 'okänt' });
+      } else if (/kontakt\.html/.test(href) && a.matches('.btn-primary, .btn-ghost, .nav-cta')) {
+        track('Knapp till kontakt', { sida: page(), plats: placeOf(a), text: a.textContent.trim().slice(0, 40) });
+      } else if (/^https?:/.test(href) && a.hostname !== location.hostname) {
+        track('Extern länk', { till: a.hostname, sida: page() });
+      }
+    });
 
-  document.addEventListener('submit', function (e) {
-    if (e.target.closest && e.target.closest('[class*="jo-chat"]')) track('Chattfråga skickad', { sida: page() });
-  });
+    document.addEventListener('submit', function (e) {
+      if (e.target.closest && e.target.closest('[class*="jo-chat"]')) track('Chattfråga skickad', { sida: page() });
+    });
+  }
 
 })();

@@ -1470,3 +1470,55 @@ body.cloud{
   .ph-big-num{ font-size:clamp(5.5rem, 26vw, 8rem); }
 }
 @media (prefers-reduced-motion:reduce){ .ph-film img, .ph-play{ transition:none; } }
+
+/* samtycke */
+/* ---------- samtyckesruta för besöksstatistik (byggs av site.js) ----------
+   Liten ruta nere till vänster. Låser inte sidan. "Neka alla" och "Acceptera alla"
+   har exakt samma stil, storlek och färg. På mobil ligger den ovanför chattknappen. */
+.samtycke{
+  --s-panel:var(--panel, #fff); --s-ink:var(--ink, #161514); --s-soft:var(--ink-soft, #57534C);
+  --s-line:var(--line, #DEDAD1); --s-btn:var(--ink, #161514); --s-btn-ink:var(--paper, #F0EEE9);
+  position:fixed; left:1rem; bottom:1rem; z-index:95;
+  width:min(25rem, calc(100vw - 2rem));
+  box-sizing:border-box;
+  padding:1rem 1.1rem 1.1rem;
+  background:var(--s-panel); color:var(--s-ink);
+  border:1px solid var(--s-line); border-radius:16px;
+  box-shadow:0 24px 50px -24px rgba(22,21,20,.35);
+  font-family:'Geist', -apple-system, 'Segoe UI', sans-serif;
+  opacity:0; transform:translateY(10px);
+  transition:opacity .25s ease, transform .25s cubic-bezier(.22,1,.36,1);
+}
+.samtycke.show{ opacity:1; transform:none; }
+.samtycke-rubrik{
+  margin:0 0 .35rem; font:600 1rem/1.3 'Space Grotesk', 'Geist', sans-serif; letter-spacing:-.01em; color:var(--s-ink);
+}
+.samtycke-text{ margin:0; font-size:.86rem; line-height:1.5; color:var(--s-soft); }
+.samtycke-text a{ color:var(--s-ink); text-decoration:underline; text-underline-offset:2px; }
+.samtycke-knappar{ display:flex; gap:.6rem; margin-top:.85rem; }
+.samtycke-knapp{
+  flex:1 1 0; min-width:0; min-height:2.75rem;
+  padding:.6rem .8rem; border-radius:99px;
+  background:var(--s-btn); color:var(--s-btn-ink);
+  border:1px solid var(--s-btn);
+  font:600 .9rem/1.2 'Geist', -apple-system, 'Segoe UI', sans-serif;
+  cursor:pointer;
+  transition:transform .16s cubic-bezier(.23,1,.32,1);
+}
+.samtycke-knapp:active{ transform:scale(.97); }
+.samtycke-knapp:focus-visible, .samtycke-text a:focus-visible{
+  outline:3px solid var(--pers, #E2573A); outline-offset:3px;
+}
+@media (max-width:560px){
+  /* ovanför chattknappen, så att de aldrig ligger på varandra */
+  .samtycke{ left:.75rem; right:.75rem; width:auto; bottom:4.25rem; padding:.85rem .95rem .95rem; }
+  .samtycke-text{ font-size:.82rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  .samtycke, .samtycke.show{ transform:none; transition:opacity .15s linear; }
+  .samtycke-knapp, .samtycke-knapp:active{ transition:none; transform:none; }
+}
+/* lanseringsrutan (news.js) är modal; samtyckesrutan väntar bakom och kommer tillbaka när den stängs */
+html:has(.jo-launch[open]) .samtycke{ visibility:hidden; }
+/* nyhetsrutan nere till vänster väntar tills samtyckesrutan är besvarad */
+body:has(.samtycke.show) .jo-news{ opacity:0; pointer-events:none; visibility:hidden; }
