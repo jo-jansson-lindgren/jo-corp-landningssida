@@ -586,7 +586,7 @@ section{ padding:4.25rem 0; position:relative; }
   font-family:'Space Grotesk', sans-serif; font-size:1.2rem; color:var(--accent);
   flex:none;
 }
-.faq details[open] summary::after{ content:"–"; }
+.faq details[open] summary::after{ content:"−"; }
 .faq details p{ margin-top:.8rem; color:var(--ink-soft); font-size:.94rem; line-height:1.6; }
 /* the answer settles in on open; closing stays instant */
 .faq details[open] p, .longform[open] .longform-body{ animation:detailsIn .2s cubic-bezier(.23,1,.32,1); }
@@ -712,7 +712,7 @@ footer{
 }
 .longform summary::-webkit-details-marker{ display:none; }
 .longform summary::after{ content:"+"; color:var(--accent); font-size:1.3rem; line-height:1; }
-.longform[open] summary::after{ content:"–"; }
+.longform[open] summary::after{ content:"−"; }
 .longform-body p{ margin-top:.95rem; color:var(--ink-soft); font-size:.96rem; line-height:1.7; }
 .case-link{
   display:inline-flex; align-items:center; gap:.35rem;
@@ -1283,16 +1283,27 @@ body.cloud{
   --shadow:rgba(22,21,20,.06); --shadow-strong:rgba(22,21,20,.14);
   /* persimmon: --pers for shapes and big text, --pers-ink where it must be readable as small text */
   --pers:#E2573A; --pers-ink:#B53D22;
+  /* paper grain: a tiny grey noise tile, laid over the stone paper and the sand bands */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.075'/%3E%3C/svg%3E");
   background:var(--paper); color:var(--ink); color-scheme:light;
 }
+/* the grain sits in the backdrop (under the text), not over the whole page */
+body.cloud::before{ display:none; }
 
-/* ---------- backdrop (in the spirit of Linear and Vercel): light from above and
-   two slow warm glows (persimmon and sand). It is fixed and only moves with transforms, so it costs nothing while scrolling. ---------- */
+/* ---------- backdrop: stone paper with a fine grain, and a very faint light from above.
+   No coloured glows (design pass 2026-11-30): the page should look like a real, still surface. ---------- */
 .l-backdrop{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.l-backdrop::after{
+  content:""; position:absolute; inset:0;
+  background-image:var(--grain); background-size:160px 160px;
+  opacity:.07; mix-blend-mode:multiply;
+}
 .l-beam{
   position:absolute; left:50%; top:-35vh; width:130vw; height:100vh; translate:-50% 0;
-  background:radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,255,255,.85), rgba(255,255,255,.25) 45%, transparent 72%);
+  background:radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,255,255,.4), rgba(255,255,255,.1) 45%, transparent 72%);
 }
+.l-aura{ display:none; }
 .l-aura{ position:absolute; width:60vmax; height:60vmax; border-radius:50%; will-change:transform; }
 .l-aura.a1{ left:-22vmax; top:10vh; background:radial-gradient(circle, rgba(232,93,63,.15), transparent 62%); animation:aura1 26s ease-in-out infinite alternate; }
 .l-aura.a2{ right:-24vmax; bottom:-20vmax; background:radial-gradient(circle, rgba(194,165,140,.28), transparent 62%); animation:aura2 32s ease-in-out infinite alternate; }
@@ -1302,8 +1313,25 @@ body.cloud{
 /* the backdrop is injected by site.js on every "cloud" page (index.html has it in its HTML) */
 .cloud main, .cloud footer{ position:relative; z-index:1; }
 .cloud .page-hero::before{ display:none; }
-.cloud .endmenu-grid .arrow{ color:var(--pers); }
-.cloud .price-perks svg, .cloud .perk svg{ color:var(--pers); }
+/* one accent: persimmon only on things you can click (hover) and the odd key word or number.
+   Ticks, arrows, step numbers and dots are ink or grey. */
+.cloud .endmenu-grid .arrow{ color:var(--ink-faint); }
+.cloud .price-perks svg, .cloud .perk svg{ color:var(--ink-soft); }
+.cloud .price-card, .cloud .tier.featured{ background:var(--panel); }
+.cloud .contact-card::before{ display:none; }
+.cloud .contact-mail a{ color:var(--ink); text-underline-offset:3px; }
+@media (hover:hover) and (pointer:fine){ .cloud .contact-mail a:hover, .cloud .case-link:hover{ color:var(--pers-ink); border-color:var(--pers-ink); } }
+/* "Riktig kund, annat namn": its own tag, so a real customer never shares a label with the made-up examples */
+.real-tag{
+  display:inline-flex; align-items:center; gap:.45rem; margin:0 0 1rem;
+  padding:.3rem .75rem; border-radius:99px; border:1px solid var(--ink);
+  font-size:var(--fs-small, .875rem); font-weight:600; color:var(--ink); letter-spacing:0;
+}
+.real-tag::before{ content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--ink); }
+.case-tag.is-real{ background:var(--ink); color:var(--paper); }
+.case-tag.is-made-up{ background:transparent; border:1px dashed var(--ink-faint); color:var(--ink-soft); }
+/* small visible note under pictures from the made-up example companies */
+.ph-cap{ margin-top:1rem; text-align:center; font-size:var(--fs-small, .875rem); color:var(--ink-faint); }
 .cloud .btn-primary:hover{ background:var(--pers-ink); color:#fff; }
 .cloud .cookie-bar .btn-primary:hover{ background:var(--pers-ink); }
 /* the film popup stays a dark card; only its tag follows the persimmon accent */
@@ -1320,12 +1348,10 @@ body.cloud{
 }
 .cloud .band::before{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:
-    radial-gradient(55% 70% at 100% 35%, rgba(226,87,58,.08), transparent 60%),
-    radial-gradient(45% 70% at 0% 65%, rgba(194,165,140,.22), transparent 60%),
-    #E9E3D7;
-  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%);
-  mask-image:linear-gradient(180deg, transparent 0, #000 28%, #000 72%, transparent 100%);
+  /* plain sand with the same grain as the page; only the outer edge softens a little */
+  background:var(--grain-soft) 0 0 / 160px 160px, #EAE5DB;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 /* the bands already separate sections, so the thin divider lines go */
 .cloud .hr{ display:none; }
@@ -1342,9 +1368,9 @@ body.cloud{
 .flow-steps li:not(:last-child)::after{
   content:"→"; position:absolute; z-index:1; right:-1rem; top:2.2rem;
   width:2rem; height:2rem; border-radius:50%; display:grid; place-items:center;
-  background:var(--paper); border:1px solid var(--line); color:var(--pers-ink); font-size:.95rem;
+  background:var(--paper); border:1px solid var(--line); color:var(--ink-soft); font-size:.95rem;
 }
-.flow-num{ display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--pers-ink); color:#fff; font-weight:600; }
+.flow-num{ display:inline-grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:600; }
 .flow-steps h3{ margin:1.1rem 0 .45rem; font-size:1.25rem; }
 .flow-steps p{ margin:0; color:var(--ink-soft); line-height:1.6; }
 @media (max-width:760px){
@@ -1457,7 +1483,7 @@ body.cloud{
 .ph-price-amount span{ font-size:.32em; letter-spacing:0; color:var(--ink-soft); margin-left:.25rem; }
 .ph-price ul{ list-style:none; margin:1.6rem 0 0; padding:0; display:grid; gap:.6rem; }
 .ph-price li{ display:flex; gap:.6rem; align-items:baseline; font-size:var(--fs-body, 1.0625rem); }
-.ph-price li::before{ content:"✓"; color:var(--pers-ink, #B53D22); font-weight:700; }
+.ph-price li::before{ content:"✓"; color:var(--ink-soft); font-weight:700; }
 
 /* Kontakt: how fast we answer, set big */
 .ph-big{ text-align:left; }
