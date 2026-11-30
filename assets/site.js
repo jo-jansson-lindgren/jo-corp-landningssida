@@ -417,9 +417,8 @@
     box.setAttribute('aria-describedby', 'samtycke-text');
     box.innerHTML =
       '<h2 class="samtycke-rubrik" id="samtycke-rubrik">Får vi räkna besöken?</h2>' +
-      '<p class="samtycke-text" id="samtycke-text">Vi vill se hur sidan används, till exempel vilka sidor som läses och vilka knappar som klickas på. ' +
-      'Det gör vi med två statistiktjänster: Cloudflare och Umami. Inget av det startar om du inte säger ja. ' +
-      '<a href="cookies.html">Läs mer om statistiken</a>.</p>' +
+      '<p class="samtycke-text" id="samtycke-text">Vi vill se vilka sidor som läses. Inget startar om du inte säger ja. ' +
+      '<a href="cookies.html">Läs mer</a>.</p>' +
       '<div class="samtycke-knappar">' +
       '<button type="button" class="samtycke-knapp" data-samtycke="nej">Neka alla</button>' +
       '<button type="button" class="samtycke-knapp" data-samtycke="ja">Acceptera alla</button>' +

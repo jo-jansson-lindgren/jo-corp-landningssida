@@ -428,3 +428,8 @@
   .l-facts li{ border-left:0; padding:0; }
   .l-hero + .l-show{ padding-top:3rem; }
 }
+
+/* två resultat fyller hela bredden (den tredje rutan togs bort 2026-11-30) */
+.calm .l-stats .stat-grid{ grid-template-columns:1.25fr 1fr; align-items:end; }
+.calm .l-stats .stat:not(.stat-main) .stat-num{ font-size:clamp(2.6rem, 5.4vw, 4.6rem); letter-spacing:-.04em; }
+@media (max-width:700px){ .calm .l-stats .stat-grid{ grid-template-columns:1fr; row-gap:1.6rem; } .calm .l-stats .stat:not(.stat-main){ border-left:0; padding-left:0; } }
