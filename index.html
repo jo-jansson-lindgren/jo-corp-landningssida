@@ -90,19 +90,28 @@
 
 <main id="main">
 
-  <!-- ---------- start: text left, one phone right ---------- -->
+  <!-- ---------- start: a big short headline high up, one button, the phone standing in a light studio, three facts at the bottom ---------- -->
   <section class="l-hero" aria-labelledby="hero-title">
+    <!-- the studio: a lit back wall, a soft horizon and a floor under the phone -->
+    <div class="l-studio" aria-hidden="true"><span class="l-studio-floor"></span></div>
     <div class="wrap l-hero-grid">
       <div class="l-hero-text">
-        <h1 id="hero-title" class="l-in"><span class="l-h1-q">Äger du ett litet företag?</span> Vi sköter <em>inläggen</em> medan du sköter kunderna.</h1>
-        <p class="l-lead l-in">Vi gör bilden, texten och schemat åt små lokala företag, därför kan du lägga tiden på det du är bäst på. Det kostar från 900&nbsp;kr i månaden, och du kan sluta när du vill.</p>
+        <h1 id="hero-title" class="l-in"><span class="l-h1-line"><span>Vi sköter</span> <em>inläggen.</em></span> <span class="l-h1-line"><span>Du sköter</span> <span>kunderna.</span></span></h1>
+        <p class="l-lead l-in">Äger du ett litet företag? Då har du fullt upp, och därför gör vi bilden, texten och schemat åt dig.</p>
         <div class="l-ctas l-in">
-          <a class="btn-primary l-cta-main" href="boka.html">Boka ett kort möte med en av våra specialister</a>
+          <a class="btn-primary l-cta-main" href="boka.html">Boka ett kort möte med en av våra specialister<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="l-proof l-in"><span class="l-proof-who">En av våra första kunder:</span> <strong>+249&nbsp;%</strong> fler likes per inlägg</p>
       </div>
 
+      <ul class="l-facts l-in" aria-label="Kort om våra paket">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg><p><b>Från 900&nbsp;kr i månaden</b><span>Priser utan moms</span></p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.9-.9"/></svg><p><b>Ingen bindningstid</b><span>Du kan sluta när du vill</span></p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 15l2 2 3.5-3.5"/></svg><p><b>Första månaden gratis</b><span>För nya kunder</span></p></li>
+      </ul>
+
       <div class="l-hero-phone l-in" aria-hidden="true">
+        <span class="l-phone-shadow"></span>
         <div class="phone-float">
         <div class="phone-holder" data-tilt>
           <div class="iphone" data-ui>
