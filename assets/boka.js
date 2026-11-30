@@ -39,7 +39,7 @@
       se dem. Länken med svaren byggs först när knappen trycks och läggs aldrig i sidan.
    ========================================================================= */
 
-var CAL_LANK = '';  // KLISTRA IN CAL.COM-LÄNKEN HÄR, t.ex. https://cal.com/ditt-namn/kort-mote
+var CAL_LANK = 'https://cal.com/jack-jansson/15min';  // KLISTRA IN CAL.COM-LÄNKEN HÄR, t.ex. https://cal.com/ditt-namn/kort-mote
 
 var CAL_FALT = {
   mejl:       'email',                // inbyggt i Cal.com (bekräftat)
