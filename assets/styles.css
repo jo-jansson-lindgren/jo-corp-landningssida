@@ -126,24 +126,106 @@ a{ color:inherit; }
 /* legacy-anchor + sticky-nav overlap fix */
 section[id]{ scroll-margin-top:5.5rem; }
 
-/* ---------- nav ---------- */
-/* only the logo stays: it floats top-left over the page */
+/* ---------- top bar (every page) ----------
+   At the top of the page: a full-width bar with the logo, the links and a small "Boka möte" button.
+   Once you scroll it tucks inward into a narrower, rounded bar that stays with you (idea from Turbinable's header).
+   Only transform and opacity move, so it never makes the page reflow while scrolling. site.js toggles .is-scrolled
+   and runs the menu button on small screens. */
 .nav{
   position:fixed; top:0; left:0; right:0; z-index:40;
-  pointer-events:none;
+  /* how far the logo and the right-hand group move inward when the bar tucks in */
+  --shift:0px;
 }
-.nav .brand{
-  pointer-events:auto;
-  padding:.35rem .9rem .35rem .35rem; border-radius:99px;
-  background:rgba(238,238,235,.72);
-  backdrop-filter:blur(10px) saturate(1.1);
-  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+@media (min-width:1080px){ .nav{ --shift:calc((min(100vw, var(--maxw)) - 1056px) / 2); } }
+/* the full-width bar at the top */
+.nav::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:rgba(240,238,233,.94); border-bottom:1px solid var(--line);
+  transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
+}
+.nav.is-scrolled::before{ opacity:0; transform:scaleX(.97); }
+.nav-bar{
+  position:relative; max-width:var(--maxw); margin:0 auto; padding:.6rem 1.75rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+/* the rounded bar is drawn behind the content and only fades and scales in */
+.nav-bar::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  top:.3rem; bottom:.3rem; left:calc(1.75rem + var(--shift) - .7rem); right:calc(1.75rem + var(--shift) - .7rem);
+  border-radius:99px; background:rgba(251,250,247,.96); border:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -22px rgba(22,21,20,.45);
+  opacity:0; transform:scale(1.03, 1.15);
+  transition:opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1);
+}
+.nav.is-scrolled .nav-bar{ transform:translateY(.45rem); }
+.nav.is-scrolled .nav-bar::before{ opacity:1; transform:none; }
+.nav .brand, .nav-right{ transition:transform .5s cubic-bezier(.22,1,.36,1); }
+.nav.is-scrolled .brand{ transform:translateX(var(--shift)); }
+.nav.is-scrolled .nav-right{ transform:translateX(calc(var(--shift) * -1)); }
+.nav .brand{ min-height:44px; flex:none; }
+.nav-right{ display:flex; align-items:center; gap:.5rem; }
+.nav-links ul{ list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:.15rem; }
+.nav-links a{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; border-radius:99px;
+  color:var(--ink-soft); text-decoration:none; font-size:.95rem; font-weight:500; white-space:nowrap;
+  transition:color .2s ease, background-color .2s ease;
+}
+.nav-links a[aria-current="page"]{ color:var(--ink); background:rgba(22,21,20,.06); font-weight:600; }
+.nav-cta{
+  display:inline-flex; align-items:center; min-height:42px; padding:0 1.15rem; margin-left:.4rem;
+  border-radius:99px; background:var(--ink); color:var(--paper);
+  font-size:.92rem; font-weight:600; text-decoration:none; white-space:nowrap;
+  transition:background-color .2s ease, transform .2s cubic-bezier(.22,1,.36,1);
+}
+.nav-toggle{
+  display:none; place-items:center; width:44px; height:44px; padding:0; flex:none;
+  border:1px solid var(--line); border-radius:99px; background:var(--panel); color:var(--ink); cursor:pointer;
+}
+.nav-toggle-bars, .nav-toggle-bars::before{
+  display:block; width:18px; height:2px; border-radius:2px; background:currentColor;
+  transition:transform .25s cubic-bezier(.22,1,.36,1), translate .25s cubic-bezier(.22,1,.36,1);
+}
+.nav-toggle-bars{ position:relative; translate:0 -3px; }
+.nav-toggle-bars::before{ content:""; position:absolute; left:0; top:0; translate:0 6px; }
+.nav.open .nav-toggle-bars{ translate:0 0; transform:rotate(45deg); }
+.nav.open .nav-toggle-bars::before{ translate:0 0; transform:rotate(-90deg); }
+@media (hover:hover) and (pointer:fine){
+  .nav-links a:hover{ color:var(--ink); background:rgba(22,21,20,.05); }
+  .nav-cta:hover{ background:var(--pers-ink, #B53D22); color:#fff; }
+  .nav-toggle:hover{ border-color:var(--ink-faint); }
+}
+.nav-cta:active{ transform:scale(.97); }
+.nav a:focus-visible, .nav-toggle:focus-visible{ outline:2.5px solid var(--ink); outline-offset:3px; }
+
+/* small screens: logo, "Boka möte" and a menu button; the links open in a panel under the bar */
+@media (max-width:959px){
+  .nav-toggle{ display:grid; }
+  .nav-links{
+    position:absolute; top:calc(100% + .35rem); left:.75rem; right:.75rem;
+    padding:.5rem; border-radius:20px; background:#FBFAF7; border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(22,21,20,.45);
+    opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition:opacity .2s ease, transform .25s cubic-bezier(.22,1,.36,1), visibility 0s linear .25s;
+  }
+  .nav.open .nav-links{ opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+  .nav-links ul{ flex-direction:column; align-items:stretch; gap:.1rem; }
+  .nav-links a{ display:flex; min-height:48px; padding:0 1rem; border-radius:14px; font-size:1.05rem; font-weight:600; color:var(--ink); }
+  .nav-cta{ margin-left:0; }
+}
+@media (max-width:420px){
+  .nav-bar{ padding-left:.9rem; padding-right:.75rem; gap:.4rem; }
+  .nav-bar::before{ left:.4rem; right:.4rem; }
+  .nav .brand{ font-size:.9rem; gap:.4rem; }
+  .nav .brand img{ width:1.6rem; height:1.6rem; }
+  .nav-cta{ padding:0 .85rem; font-size:.85rem; }
+  .nav-right{ gap:.35rem; }
+}
+@media (max-width:369px){ .nav .brand{ font-size:0; gap:0; } }
+@media (prefers-reduced-motion:reduce){
+  .nav::before, .nav-bar, .nav-bar::before, .nav .brand, .nav-right, .nav-links, .nav-toggle-bars, .nav-toggle-bars::before{ transition:none; }
 }
 main > section:first-child{ padding-top:6.5rem; }
-.nav .wrap{
-  display:flex; align-items:center; justify-content:space-between;
-  padding-top:.95rem; padding-bottom:.95rem;
-}
 .brand{
   display:flex; align-items:center; gap:.6rem;
   font-family:'Space Grotesk', sans-serif;
@@ -154,76 +236,6 @@ main > section:first-child{ padding-top:6.5rem; }
   color:inherit;
 }
 .brand img{ width:2.05rem; height:2.05rem; display:block; border-radius:6px; }
-
-.nav-toggle{
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:.28rem;
-  width:2.75rem; height:2.75rem;
-  border:1px solid var(--line); border-radius:8px;
-  background:var(--panel);
-  cursor:pointer;
-}
-.nav-toggle .bar{
-  display:block; width:1.1rem; height:2px; background:var(--ink);
-  transition:transform .25s ease-in-out, opacity .25s ease-in-out;
-}
-.nav.open .nav-toggle .bar:nth-child(1){ transform:translateY(6px) rotate(45deg); }
-.nav.open .nav-toggle .bar:nth-child(2){ opacity:0; }
-.nav.open .nav-toggle .bar:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
-@media (prefers-reduced-motion:reduce){ .nav-toggle .bar{ transition:none; } }
-
-.navlinks{
-  display:none; flex-direction:column; gap:0;
-  list-style:none; margin:0; padding:.5rem 0;
-  position:absolute; top:100%; left:0; right:0;
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 20px 40px -30px var(--shadow-strong);
-}
-.nav.open .navlinks{ display:flex; transition:opacity .2s cubic-bezier(.23,1,.32,1), transform .2s cubic-bezier(.23,1,.32,1); }
-@starting-style{ .nav.open .navlinks{ opacity:0; transform:translateY(-8px); } }
-@media (prefers-reduced-motion:reduce){ .nav.open .navlinks{ transition:opacity .2s ease; } }
-.navlinks li{ display:block; }
-.navlinks a{
-  display:block;
-  text-decoration:none; color:var(--ink-soft);
-  font-size:.95rem; font-weight:500;
-  padding:.85rem 1.75rem;
-  transition:color .2s ease, background .2s ease;
-}
-.navlinks a:hover, .navlinks a:focus-visible{ color:var(--ink); background:var(--panel); }
-.navlinks a[aria-current="page"]{ color:var(--ink); font-weight:600; }
-.navlinks-cta{ padding:.5rem 1.75rem .3rem; }
-.navlinks-cta .btn-primary{ width:100%; justify-content:center; }
-
-.nav-cta{
-  display:none;
-  font-family:'Geist';
-  font-size:.88rem; font-weight:600;
-  color:#fff;
-  background:var(--ink);
-  padding:.62rem 1.2rem;
-  border-radius:99px;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:background .2s ease, transform .2s cubic-bezier(.22,1,.36,1);
-}
-
-@media (min-width:820px){
-  .nav-cta{ display:inline-flex; align-items:center; }
-  .nav-toggle{ display:none; }
-  .navlinks li.navlinks-cta{ display:none; }
-  .navlinks{
-    display:flex; flex-direction:row; align-items:center; gap:2.1rem;
-    position:static; background:none; border:0; box-shadow:none; padding:0;
-  }
-  .navlinks a{ padding:.8rem 0; }
-  .navlinks a[aria-current="page"]{ position:relative; }
-  .navlinks a[aria-current="page"]::after{
-    content:""; position:absolute; left:0; right:0; bottom:-.25rem;
-    height:2px; background:var(--accent); border-radius:2px;
-  }
-}
 
 /* ---------- hero (start page only) ---------- */
 .hero{ padding:4.5rem 0 4.5rem; overflow:hidden; position:relative; }
@@ -630,7 +642,12 @@ footer{
 .footer-grid{
   display:grid; grid-template-columns:1fr; gap:2.4rem;
 }
-@media (min-width:700px){ .footer-grid{ grid-template-columns:1.3fr 1fr 1fr; } }
+@media (min-width:700px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (min-width:1000px){ .footer-grid{ grid-template-columns:1.4fr 1fr 1fr 1fr; } }
+.footer-turbinable{ margin-top:1.1rem; max-width:34ch; font-size:.875rem; line-height:1.55; color:var(--ink-soft); }
+.footer-turbinable a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.footer-turbinable a:hover{ color:var(--pers-ink, #B53D22); }
+.footer-links a[aria-current="page"], .footer-legal a[aria-current="page"]{ color:var(--ink); }
 .footer-grid .brand{ font-size:.95rem; color:var(--ink-soft); margin-bottom:.6rem; }
 .footer-grid .brand img{ width:1.4rem; height:1.4rem; }
 .footer-tagline{ font-size:.85rem; color:var(--ink-faint); line-height:1.5; max-width:32ch; }
@@ -878,7 +895,6 @@ body.dark .cookie-bar{ background:#1b1b1e; border:1px solid #2a2a2e; }
 /* hover effects only on devices with a real pointer, so a tap on a touch screen
    doesn't leave a card or button stuck in its hover state */
 @media (hover:hover) and (pointer:fine){
-  .nav-cta:hover{ background:var(--accent); transform:translateY(-1px); }
   .btn-primary:hover{ background:var(--ink-soft); transform:translateY(-2px); }
   .btn-ghost:hover{ border-color:var(--ink); background:var(--panel); transform:translateY(-2px); }
   .service:hover{ border-color:var(--ink); transform:translateY(-6px); box-shadow:0 24px 44px -24px var(--shadow-strong); }
@@ -901,7 +917,7 @@ body.dark .cookie-bar{ background:#1b1b1e; border:1px solid #2a2a2e; }
 }
 @media (min-width:900px) and (hover:hover) and (pointer:fine){ .tier.featured:hover{ transform:translateY(-12px); } }
 /* press feedback; after the hover rules so it wins while hovering */
-.nav-cta:active, .btn-primary:active, .btn-ghost:active{ transform:scale(.97); transition-duration:.16s; }
+.btn-primary:active, .btn-ghost:active{ transform:scale(.97); transition-duration:.16s; }
 .chip:active{ transform:scale(.97); transition-duration:.16s; }
 .period-opt:active{ transform:scale(.97); }
 
@@ -1286,8 +1302,6 @@ body.cloud{
 /* the backdrop is injected by site.js on every "cloud" page (index.html has it in its HTML) */
 .cloud main, .cloud footer{ position:relative; z-index:1; }
 .cloud .page-hero::before{ display:none; }
-.cloud .nav .brand{ background:rgba(255,255,255,.75); border:1px solid var(--line); color:var(--ink);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
 .cloud .endmenu-grid .arrow{ color:var(--pers); }
 .cloud .price-perks svg, .cloud .perk svg{ color:var(--pers); }
 .cloud .btn-primary:hover{ background:var(--pers-ink); color:#fff; }
@@ -1342,18 +1356,6 @@ body.cloud{
 /* =========================================================================
    Polish pass (2026-10-23), light theme only
    ========================================================================= */
-
-/* ---------- top bar: a plain bar in the page colour instead of a floating pill over the text ---------- */
-.cloud .nav{
-  pointer-events:auto;
-  background:rgba(240,238,233,.96);
-  transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
-}
-.cloud .nav.is-scrolled{ box-shadow:0 1px 0 rgba(22,21,20,.06), 0 12px 24px -20px rgba(22,21,20,.25); }
-.cloud .nav.is-hidden{ transform:translateY(-100%); }
-.cloud .nav .wrap{ padding-top:.75rem; padding-bottom:.75rem; }
-.cloud .nav .brand{ padding:0; background:none; border:0; border-radius:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-@media (prefers-reduced-motion:reduce){ .cloud .nav{ transition:none; } }
 
 /* ---------- type: two faces (Space Grotesk for headings and big numbers, Geist for text) and six sizes ---------- */
 body.cloud{
