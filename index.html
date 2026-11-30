@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JO Marketing Solutions – marknadsföring som går att mäta</title>
+<title>JO Marketing Solutions: marknadsföring som går att mäta</title>
 <meta name="description" content="Digital strategi, varumärke och innehåll för lokala och växande företag. Tydliga paket från 900 kr/mån, ingen bindningstid och månadsrapport i klarspråk." />
 <link rel="canonical" href="https://jomarketingsolutions.se/" />
 <meta name="google-site-verification" content="1MDgV_ywS2vjefcBYX0KWmWSp7H0C07ay-SYtYrqYeE" />
@@ -61,7 +61,6 @@
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/lugn.js" defer></script>
-<script src="assets/silk.js" defer></script>
 <script src="assets/chat.js" defer></script>
 <script src="assets/news.js" defer></script>
 </head>
@@ -70,9 +69,22 @@
 <div class="l-backdrop" aria-hidden="true"><span class="l-beam"></span><span class="l-aura a1"></span><span class="l-aura a2"></span></div>
 
 <a class="skip" href="#main">Till innehållet</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="JO Marketing Solutions" width="33" height="33" />JO Marketing Solutions</a>
+<header class="nav" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="33" height="33" />JO Marketing Solutions</a>
+    <div class="nav-right">
+      <nav class="nav-links" id="nav-links" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
+          <li><a href="exempel.html">Exempel</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="boka.html">Boka möte</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Meny</span></button>
+    </div>
   </div>
 </header>
 
@@ -82,21 +94,15 @@
   <section class="l-hero" aria-labelledby="hero-title">
     <div class="wrap l-hero-grid">
       <div class="l-hero-text">
-        <h1 id="hero-title" class="l-in">Marknadsföring som <span class="nowrap"><em>syns</em>,</span> känns rätt och går att mäta</h1>
-        <p class="l-lead l-in">Vi tar fram bilden, skriver texten och lägger ut inlägget. Ni godkänner allt innan det publiceras.</p>
+        <h1 id="hero-title" class="l-in"><span class="l-h1-q">Äger du ett litet företag?</span> Vi sköter <em>inläggen</em> medan du sköter kunderna.</h1>
+        <p class="l-lead l-in">Vi gör bilden, texten och schemat åt små lokala företag, därför kan du lägga tiden på det du är bäst på. Det kostar från 900&nbsp;kr i månaden, och du kan sluta när du vill.</p>
         <div class="l-ctas l-in">
-          <a class="btn-primary" href="paket.html">Se paket &amp; pris</a>
-          <a class="l-ghost" href="#inlaggen">Se riktiga inlägg <span aria-hidden="true">↓</span></a>
+          <a class="btn-primary l-cta-main" href="boka.html">Boka ett kort möte med en av våra specialister</a>
         </div>
-        <dl class="l-proof l-in">
-          <div><dt>+249 %</dt><dd>fler likes per inlägg</dd></div>
-          <div><dt>900 kr</dt><dd>i månaden, från</dd></div>
-          <div><dt>Ingen</dt><dd>bindningstid</dd></div>
-        </dl>
+        <p class="l-proof l-in"><span class="l-proof-who">En av våra första kunder:</span> <strong>+249&nbsp;%</strong> fler likes per inlägg</p>
       </div>
 
       <div class="l-hero-phone l-in" aria-hidden="true">
-        <div class="phone-light"></div>
         <div class="phone-float">
         <div class="phone-holder" data-tilt>
           <div class="iphone" data-ui>
@@ -136,7 +142,6 @@
           </div>
         </div>
         </div>
-        <div class="phone-shadow"></div>
       </div>
     </div>
   </section>
@@ -146,8 +151,9 @@
   <section class="l-sec l-show" id="inlaggen" aria-labelledby="show-title">
     <div class="wrap">
       <header class="l-head l-head-center reveal">
+        <p class="real-tag">Riktig kund, annat namn</p>
         <h2 id="show-title">Fem inlägg på fem veckor</h2>
-        <p class="l-lead">Vår första kund är en behandlingsstudio i Kalmar som säljer kurser på distans. Kundens namn är borttaget.</p>
+        <p class="l-lead">En av våra första kunder är en behandlingsstudio i Kalmar som säljer kurser på distans. Kundens namn är borttaget.</p>
       </header>
     </div>
     <div class="l-wall" data-wall>
@@ -170,16 +176,16 @@
         </div>
         <!-- the screen above is built from these five texts (lugn.js); the one being shown is visible -->
         <div class="l-wall-captions">
-        <article class="l-step" data-post data-src="assets/riktiga/1-reiki-bild1-foto.jpg" data-title="Reiki I – kurs på distans" data-likes="6" data-comments="3" data-date="19 oktober">
+        <article class="l-step" data-post data-src="assets/riktiga/1-reiki-bild1-foto.jpg" data-title="Reiki I, kurs på distans" data-likes="6" data-comments="3" data-date="19 oktober">
           <img class="l-step-img" src="assets/riktiga/1-reiki-bild1-foto.jpg" alt="Reiki I-kursen: händer som ger behandling i levande ljus" width="1080" height="1080" loading="lazy" />
           <p class="l-meta mono">19 okt · 6 likes · 3 kommentarer</p>
-          <h3>Reiki I – kurs på distans</h3>
+          <h3>Reiki I, kurs på distans</h3>
           <p>Händer som ger behandling i levande ljus. Det enda inlägget i jämförelsen som fått kommentarer.</p>
         </article>
-        <article class="l-step" data-post data-src="assets/riktiga/kristall-foto.jpg" data-title="Kristallhealing – distansutbildning" data-likes="11" data-comments="0" data-date="21 september">
+        <article class="l-step" data-post data-src="assets/riktiga/kristall-foto.jpg" data-title="Kristallhealing, distansutbildning" data-likes="11" data-comments="0" data-date="21 september">
           <img class="l-step-img" src="assets/riktiga/kristall-foto.jpg" alt="Kristallhealing-utbildningen: händer som håller en bergkristall" width="640" height="640" loading="lazy" />
           <p class="l-meta mono">21 sept · 11 likes</p>
-          <h3>Kristallhealing – distansutbildning</h3>
+          <h3>Kristallhealing, distansutbildning</h3>
           <p>Händer som håller en bergkristall. Flest likes av de fem.</p>
         </article>
         <article class="l-step" data-post data-src="assets/riktiga/meditationsledare-foto.jpg" data-title="Bli meditationsledare" data-likes="9" data-comments="0" data-date="28 september">
@@ -215,8 +221,8 @@
       <div class="l-stats reveal" data-stats>
         <div class="stat-grid">
           <div class="stat stat-main">
-            <p class="stat-num"><span class="stat-sign">+</span><b data-count="249">249</b><span class="stat-unit">%</span></p>
-            <p class="stat-label">fler likes per inlägg i snitt</p>
+            <p class="stat-num"><span class="stat-who">En av våra första kunder:</span> <span class="stat-sign">+</span><b data-count="249">249</b><span class="stat-unit">%</span></p>
+            <p class="stat-label">fler likes per inlägg</p>
             <p class="stat-base mono">1,95 → 6,8 likes</p>
           </div>
           <div class="stat">
@@ -230,7 +236,7 @@
             <p class="stat-base mono">på 20 inlägg → på ett</p>
           </div>
         </div>
-        <p class="real-note">Kundens 20 kursinlägg januari–mars 2026 jämfört med våra 5 inlägg september–oktober 2026. Siffrorna kommer från kundens Instagram och hämtades 21 okt 2026. Inlägg som den nya loggan och recensioner räknas inte.</p>
+        <p class="real-note">Kundens 20 kursinlägg januari till mars 2026 jämfört med våra 5 inlägg september till oktober 2026. Siffrorna kommer från kundens Instagram och hämtades 21 okt 2026. Inlägg som den nya loggan och recensioner räknas inte.</p>
       </div>
     </div>
   </section>
@@ -309,7 +315,7 @@
           <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Gratis testmånad för nya kunder</div>
           <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Upp till 20 % lägre pris om du betalar för en längre period</div>
         </div>
-        <a class="btn-primary" href="paket.html">Se paket &amp; pris</a>
+        <a class="case-link" href="paket.html">Se alla paket och priser <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
@@ -318,14 +324,14 @@
   <section class="l-sec band" id="kontakt" aria-label="Kontakt">
     <div class="wrap">
       <div class="contact-card reveal">
-        <h2>Vill du ha en marknadsföring som hänger ihop — och som ni kan följa upp?</h2>
-        <p class="sub">Hör av dig så tar vi ett första, förutsättningslöst samtal om strategi, varumärke och vad ni vill uppnå.</p>
+        <h2>Vill du ha en marknadsföring som hänger ihop, och som ni kan följa upp?</h2>
+        <p class="sub">Boka en tid så tar vi ett första, förutsättningslöst samtal om strategi, varumärke och vad ni vill uppnå.</p>
         <div class="contact-actions">
-          <a class="btn-primary" href="mailto:otto@jomarketingsolutions.se">
-            Skicka ett mejl
+          <a class="btn-primary" href="boka.html">
+            Boka ett kort möte med en av våra specialister
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="contact-mail">eller skriv direkt till <code>otto@jomarketingsolutions.se</code></span>
+          <span class="contact-mail">eller mejla <a href="mailto:otto@jomarketingsolutions.se">otto@jomarketingsolutions.se</a></span>
         </div>
       </div>
     </div>
@@ -354,16 +360,26 @@
       <div>
         <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="22" height="22" />JO Marketing Solutions</a>
         <p class="footer-tagline">Digital strategi, varumärke och analys för lokala och växande företag.</p>
+        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Skriv upp dig på <a href="https://turbinable.com" target="_blank" rel="noopener">turbinable.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Sidor</h3>
         <ul class="footer-links">
           <li><a href="tjanster.html">Tjänster</a></li>
-          <li><a href="paket.html">Paket &amp; pris</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
           <li><a href="plattformar.html">Plattformar</a></li>
           <li><a href="exempel.html">Exempel</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="boka.html">Boka möte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Läs mer</h3>
+        <ul class="footer-links">
+          <li><a href="vanliga-fragor.html">Vanliga frågor</a></li>
+          <li><a href="sociala-medier-kalmar.html">Sociala medier i Kalmar</a></li>
+          <li><a href="google-profil-kalmar.html">Google-profil i Kalmar</a></li>
         </ul>
       </div>
       <div class="footer-col">

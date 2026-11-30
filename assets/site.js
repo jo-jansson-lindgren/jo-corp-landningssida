@@ -44,25 +44,56 @@
     document.body.insertBefore(backdrop, document.body.firstChild);
   }
 
-  // ---------- top bar: slides away while you scroll down, comes back as soon as you scroll up ----------
+  // ---------- top bar: full width at the top, tucks into a narrower rounded bar once you scroll ----------
+  // It always stays on screen, so the links can be reached from anywhere on the page.
   var bar = document.querySelector('.nav');
-  if (bar && document.body.classList.contains('cloud')) {
-    var lastY = window.scrollY, barTick = false;
+  if (bar) {
+    var barTick = false;
     var updateBar = function () {
       barTick = false;
-      var y = window.scrollY;
-      bar.classList.toggle('is-scrolled', y > 8);
-      // a few pixels of slack so a trackpad's tiny jitters do not make it flicker
-      if (Math.abs(y - lastY) < 6) return;
-      bar.classList.toggle('is-hidden', y > lastY && y > 160);
-      lastY = y;
+      bar.classList.toggle('is-scrolled', window.scrollY > 24);
     };
     window.addEventListener('scroll', function () {
       if (!barTick) { barTick = true; window.requestAnimationFrame(updateBar); }
     }, { passive: true });
-    // keyboard users always see it: focus inside the bar brings it back
-    bar.addEventListener('focusin', function () { bar.classList.remove('is-hidden'); });
     updateBar();
+
+    // the menu button on small screens: opens the links in a panel under the bar.
+    // Esc or a click outside closes it, and focus goes back to the button.
+    var toggle = bar.querySelector('.nav-toggle');
+    var panel = bar.querySelector('.nav-links');
+    if (toggle && panel) {
+      var setMenu = function (open, focusButton) {
+        bar.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.querySelector('.visually-hidden').textContent = open ? 'Stäng menyn' : 'Meny';
+        if (open) {
+          var first = panel.querySelector('a');
+          // wait one frame so the panel is visible (and focusable) before focus moves into it
+          if (first) window.requestAnimationFrame(function () { first.focus(); });
+        } else if (focusButton) {
+          toggle.focus();
+        }
+      };
+      var isOpen = function () { return bar.classList.contains('open'); };
+      toggle.addEventListener('click', function () { setMenu(!isOpen(), false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) { setMenu(false, true); }
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (isOpen() && !bar.contains(e.target)) setMenu(false, false);
+      });
+      // tabbing out of the bar closes the panel, so it never hangs open over the page
+      bar.addEventListener('focusout', function (e) {
+        if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false, false);
+      });
+      panel.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false, false);
+      });
+      window.addEventListener('resize', function () {
+        if (isOpen() && window.innerWidth >= 960) setMenu(false, false);
+      });
+    }
   }
 
   // ---------- keep the start-page tour quiet: no pop-ups until the visitor reaches its last chapter ----------
