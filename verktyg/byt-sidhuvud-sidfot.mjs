@@ -92,6 +92,7 @@ ${lista(LAS_MER)}
       <a href="${u('integritetspolicy.html')}"${nu('integritetspolicy.html')}>Integritetspolicy</a>
       <a href="${u('anvandarvillkor.html')}"${nu('anvandarvillkor.html')}>Användarvillkor</a>
       <a href="${u('cookies.html')}"${nu('cookies.html')}>Cookies</a>
+      <a href="${u('cookies.html')}" data-andra-samtycke>Ändra val för statistik</a>
     </div>
     <p class="footer-mark" aria-hidden="true">JO Marketing Solutions</p>
   </div>

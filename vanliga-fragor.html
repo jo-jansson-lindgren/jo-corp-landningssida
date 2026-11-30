@@ -94,7 +94,7 @@
       "name": "Hur kommer jag igång?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Skicka ett mejl till otto@jomarketingsolutions.se. Vi svarar oftast inom ett dygn. Sedan tar vi ett kort samtal om dina mål och kanaler, och du får ett förslag på paket och en första innehållsplan."
+        "text": "Boka ett kort möte på sidan Boka möte, eller mejla otto@jomarketingsolutions.se. På mejl svarar vi oftast inom ett dygn. I mötet pratar vi om dina mål och kanaler, och sedan får du ett förslag på paket och en första innehållsplan."
       }
     },
     {
@@ -131,9 +131,22 @@
 <body class="cloud">
 
 <a class="skip" href="#main">Till innehållet</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="JO Marketing Solutions" width="33" height="33" />JO Marketing Solutions</a>
+<header class="nav" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="33" height="33" />JO Marketing Solutions</a>
+    <div class="nav-right">
+      <nav class="nav-links" id="nav-links" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
+          <li><a href="exempel.html">Exempel</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="boka.html">Boka möte</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Meny</span></button>
+    </div>
   </div>
 </header>
 
@@ -190,7 +203,7 @@
         </details>
         <details>
           <summary>Hur kommer jag igång?</summary>
-          <p>Skicka ett mejl till otto@jomarketingsolutions.se. Vi svarar oftast inom ett dygn. Sedan tar vi ett kort samtal om dina mål och kanaler, och du får ett förslag på paket och en första innehållsplan.</p>
+          <p>Boka ett kort möte på sidan Boka möte, eller mejla otto@jomarketingsolutions.se. På mejl svarar vi oftast inom ett dygn. I mötet pratar vi om dina mål och kanaler, och sedan får du ett förslag på paket och en första innehållsplan.</p>
         </details>
         <details>
           <summary>Kan ni lova fler kunder eller mer räckvidd?</summary>
@@ -229,16 +242,26 @@
       <div>
         <a class="brand" href="index.html"><img src="assets/logo-nav.png" alt="" width="22" height="22" />JO Marketing Solutions</a>
         <p class="footer-tagline">Digital strategi, varumärke och analys för lokala och växande företag.</p>
+        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Skriv upp dig på <a href="https://turbinable.com" target="_blank" rel="noopener">turbinable.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Sidor</h3>
         <ul class="footer-links">
           <li><a href="tjanster.html">Tjänster</a></li>
-          <li><a href="paket.html">Paket &amp; pris</a></li>
+          <li><a href="paket.html">Paket och pris</a></li>
           <li><a href="plattformar.html">Plattformar</a></li>
           <li><a href="exempel.html">Exempel</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="boka.html">Boka möte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Läs mer</h3>
+        <ul class="footer-links">
+          <li><a href="vanliga-fragor.html" aria-current="page">Vanliga frågor</a></li>
+          <li><a href="sociala-medier-kalmar.html">Sociala medier i Kalmar</a></li>
+          <li><a href="google-profil-kalmar.html">Google-profil i Kalmar</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -256,6 +279,7 @@
       <a href="integritetspolicy.html">Integritetspolicy</a>
       <a href="anvandarvillkor.html">Användarvillkor</a>
       <a href="cookies.html">Cookies</a>
+      <a href="cookies.html" data-andra-samtycke>Ändra val för statistik</a>
     </div>
     <p class="footer-mark" aria-hidden="true">JO Marketing Solutions</p>
   </div>

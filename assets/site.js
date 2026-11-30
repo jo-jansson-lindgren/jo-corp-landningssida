@@ -487,6 +487,8 @@
       } else if (a.closest('.tier')) {
         var tierName = a.closest('.tier').querySelector('.tier-name');
         track('Paket valt', { paket: tierName ? tierName.textContent.trim() : 'okänt' });
+      } else if (/boka\.html/.test(href)) {
+        track('Knapp till bokning', { sida: page(), plats: placeOf(a) });
       } else if (/kontakt\.html/.test(href) && a.matches('.btn-primary, .btn-ghost, .nav-cta')) {
         track('Knapp till kontakt', { sida: page(), plats: placeOf(a), text: a.textContent.trim().slice(0, 40) });
       } else if (/^https?:/.test(href) && a.hostname !== location.hostname) {
