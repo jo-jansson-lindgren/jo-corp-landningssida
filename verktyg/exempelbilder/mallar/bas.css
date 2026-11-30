@@ -1,0 +1,14 @@
+/* Gemensam grund för alla inläggsmallar. Typsnitten är sajtens egna, i assets/fonts. */
+@font-face{ font-family:'Inter'; font-weight:100 900; src:url(../../../assets/fonts/inter-latin.woff2) format('woff2'); }
+@font-face{ font-family:'Geist'; font-weight:100 900; src:url(../../../assets/fonts/geist-variable.woff2) format('woff2'); }
+@font-face{ font-family:'Space Grotesk'; font-weight:300 700; src:url(../../../assets/fonts/space-grotesk-latin.woff2) format('woff2'); }
+@font-face{ font-family:'Plex Mono'; font-weight:400; src:url(../../../assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2'); }
+@font-face{ font-family:'Plex Mono'; font-weight:500; src:url(../../../assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2'); }
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html, body{ width:100%; height:100%; overflow:hidden; }
+body{ -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision; font-kerning:normal; }
+.post{ position:relative; width:100vw; height:100vh; overflow:hidden; }
+.foto{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.ram{ position:relative; overflow:hidden; }
+.ram > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }

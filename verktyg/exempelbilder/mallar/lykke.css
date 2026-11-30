@@ -1,0 +1,6 @@
+/* Boutique Lykke: ecru, svart och dov rosa. Geist i tunna vikter, versaler med luft, tunna ramar och mycket marginal.
+   Ska kännas som ett modemagasin. */
+:root{ --ecru:#EFE8DE; --svart:#151413; --rosa:#C79A8D; --rosa-ljus:#E7D0C7; --gra:#6E6760; }
+body{ font-family:'Geist', sans-serif; color:var(--svart); background:var(--ecru); font-weight:300; }
+.spärr{ text-transform:uppercase; letter-spacing:.32em; font-weight:400; }
+.logga{ font-weight:200; letter-spacing:.42em; text-transform:uppercase; }

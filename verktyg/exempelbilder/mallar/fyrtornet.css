@@ -1,0 +1,7 @@
+/* Trattoria Fyrtornet: tomatröd, gräddvit och havsblå. Geist i tjockaste vikten, versaler, tätt.
+   Rödvita ränder som på ett fyrtorn, en rund stämpel som logga, menykänsla. */
+:root{ --tomat:#C8372D; --gradde:#F6ECDD; --hav:#1B2A3A; --oliv:#6B7246; }
+body{ font-family:'Inter', sans-serif; color:var(--hav); background:var(--gradde); }
+.tung{ font-family:'Geist', sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-.035em; }
+.ranser{ background:repeating-linear-gradient(-45deg, var(--tomat) 0 26px, var(--gradde) 26px 52px); }
+.stampel{ width:200px; height:200px; display:block; }
