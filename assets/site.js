@@ -325,7 +325,7 @@
   });
 
   // ---------- samtycke till besöksstatistik ----------
-  // Ingen statistik (Cloudflare Web Analytics, Metricool, Umami) laddas förrän besökaren har
+  // Ingen statistik (Cloudflare Web Analytics, Umami) laddas förrän besökaren har
   // tryckt "Acceptera alla". Valet sparas i localStorage under CONSENT_KEY som
   // {"val":"ja"|"nej","datum":"ÅÅÅÅ-MM-DD"}. Att spara valet är nödvändigt och kräver inget samtycke.
   // Gamla värdet "acknowledged" (från den tidigare rutan) räknas som inget val.
@@ -333,7 +333,6 @@
   var CONSENT_KEY = 'jo-cookie-consent';
   var CONSENT_DAYS = { nej: 182, ja: 365 };
   var CF_TOKEN = '1da19df595b94cac81930ecb394a876e';
-  var METRICOOL_HASH = '2c25e3d0df4e8039b9ecde25638a81e6';
   // Website ID från Umami (Settings → Websites → Edit). Tomt = Umami är av.
   var UMAMI_ID = 'abd0c4ee-d6bd-4f78-8da4-59212f03ae7c';
   var consentNow = null; // valet på den här sidvisningen, även om localStorage inte går att använda
@@ -373,9 +372,6 @@
     if (statsStarted) return;
     statsStarted = true;
     addScript('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: CF_TOKEN }) });
-    addScript('https://tracker.metricool.com/resources/be.js', null, function () {
-      try { window.beTracker.t({ hash: METRICOOL_HASH }); } catch (e) {}
-    });
     if (UMAMI_ID) {
       addScript('https://cloud.umami.is/script.js', {
         'data-website-id': UMAMI_ID,
@@ -422,7 +418,7 @@
     box.innerHTML =
       '<h2 class="samtycke-rubrik" id="samtycke-rubrik">Får vi räkna besöken?</h2>' +
       '<p class="samtycke-text" id="samtycke-text">Vi vill se hur sidan används, till exempel vilka sidor som läses och vilka knappar som klickas på. ' +
-      'Det gör vi med tre statistiktjänster: Cloudflare, Metricool och Umami. Inget av det startar om du inte säger ja. ' +
+      'Det gör vi med två statistiktjänster: Cloudflare och Umami. Inget av det startar om du inte säger ja. ' +
       '<a href="cookies.html">Läs mer om statistiken</a>.</p>' +
       '<div class="samtycke-knappar">' +
       '<button type="button" class="samtycke-knapp" data-samtycke="nej">Neka alla</button>' +

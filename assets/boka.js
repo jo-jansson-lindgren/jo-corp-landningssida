@@ -35,7 +35,7 @@
    3) Integritet (ändra inte utan att tänka efter)
       Svaren hamnar aldrig i vår egen adress, sparas aldrig i webbläsaren (inga kakor,
       localStorage eller sessionStorage) och skickas bara med i länken till Cal.com.
-      Knapparnas texter innehåller inga svar, så statistiken (Umami, Metricool) kan inte
+      Knapparnas texter innehåller inga svar, så statistiken (Umami) kan inte
       se dem. Länken med svaren byggs först när knappen trycks och läggs aldrig i sidan.
    ========================================================================= */
 
