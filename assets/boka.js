@@ -272,7 +272,7 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
     var body = [
       'Hej!',
       '',
-      'Vi vill boka ett kort möte med en av era specialister.',
+      'Vi vill boka ett kort möte med en av era grundare.',
       '',
       'Företag: ' + s.foretag,
       'Bransch: ' + s.bransch,
