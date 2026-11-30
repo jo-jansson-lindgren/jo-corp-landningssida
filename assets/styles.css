@@ -144,14 +144,17 @@ section[id]{ scroll-margin-top:5.5rem; }
 }
 .nav.is-scrolled::before{ opacity:0; transform:scaleX(.97); }
 .nav-bar{
-  position:relative; max-width:var(--maxw); margin:0 auto; padding:.6rem 1.75rem;
+  --pad:1.75rem;
+  position:relative; max-width:var(--maxw); margin:0 auto; padding:.6rem var(--pad);
   display:flex; align-items:center; justify-content:space-between; gap:1rem;
   transition:transform .5s cubic-bezier(.22,1,.36,1);
 }
 /* the rounded bar is drawn behind the content and only fades and scales in */
 .nav-bar::before{
   content:""; position:absolute; z-index:-1; pointer-events:none;
-  top:.3rem; bottom:.3rem; left:calc(1.75rem + var(--shift) - .7rem); right:calc(1.75rem + var(--shift) - .7rem);
+  /* the same gap round the round button on the right as above and below it (concentric pills), and the same
+     gap left of the logo as above it; --pad is the bar's side padding, equal to the content's (.wrap) */
+  top:.3rem; bottom:.3rem; left:calc(var(--pad) + var(--shift) - .65rem); right:calc(var(--pad) + var(--shift) - .3rem);
   border-radius:99px; background:#FBFAF7; border:1px solid var(--line);
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -22px rgba(22,21,20,.45);
   opacity:0; transform:scale(1.03, 1.15);
@@ -167,14 +170,14 @@ section[id]{ scroll-margin-top:5.5rem; }
 .nav-links ul{ list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:.15rem; }
 .nav-links a{
   display:inline-flex; align-items:center; min-height:44px; padding:0 .8rem; border-radius:99px;
-  color:var(--ink-soft); text-decoration:none; font-size:.95rem; font-weight:500; white-space:nowrap;
+  color:var(--ink-soft); text-decoration:none; font-size:.9375rem; font-weight:500; white-space:nowrap;
   transition:color .2s ease, background-color .2s ease;
 }
 .nav-links a[aria-current="page"]{ color:var(--ink); background:rgba(22,21,20,.06); font-weight:600; }
 .nav-cta{
-  display:inline-flex; align-items:center; min-height:42px; padding:0 1.15rem; margin-left:.4rem;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 1.15rem; margin-left:.4rem;
   border-radius:99px; background:var(--ink); color:var(--paper);
-  font-size:.92rem; font-weight:600; text-decoration:none; white-space:nowrap;
+  font-size:.9375rem; font-weight:600; text-decoration:none; white-space:nowrap;
   transition:background-color .2s ease, transform .2s cubic-bezier(.22,1,.36,1);
 }
 .nav-toggle{
@@ -215,12 +218,15 @@ section[id]{ scroll-margin-top:5.5rem; }
   .nav.is-scrolled .brand, .nav.is-scrolled .nav-right{ transform:none; }
 }
 @media (max-width:420px){
-  .nav-bar{ padding-left:.9rem; padding-right:.75rem; gap:.4rem; }
-  .nav-bar::before{ left:.4rem; right:.4rem; }
-  .nav .brand{ font-size:.9rem; gap:.4rem; }
+  /* same side padding as the page content, so the logo lines up with the headline under it */
+  .nav-bar{ gap:.4rem; }
+  .nav .brand{ font-size:.875rem; gap:.4rem; }
   .nav .brand img{ width:1.6rem; height:1.6rem; }
-  .nav-cta{ padding:0 .85rem; font-size:.85rem; }
-  .nav-right{ gap:.35rem; }
+  .nav-cta{ padding:0 .7rem; font-size:.85rem; }
+  .nav-right{ gap:.3rem; }
+}
+@media (max-width:389px){
+  .nav-bar{ --pad:.9rem; }
 }
 @media (max-width:369px){ .nav .brand{ font-size:0; gap:0; } }
 @media (prefers-reduced-motion:reduce){
