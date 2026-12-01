@@ -1569,3 +1569,7 @@ html:has(.jo-launch[open]) .samtycke{ visibility:hidden; }
 body:has(.samtycke.show) .jo-news{ opacity:0; pointer-events:none; visibility:hidden; }
 /* long booking label on small screens: a full-width button with the text centred */
 @media (max-width:600px){ .contact-actions .btn-primary{ width:100%; justify-content:center; text-align:center; } }
+
+/* Long text pages (guides, policies): the text is always visible. The scroll animation
+   would otherwise shrink and hide the whole block, which leaves a gap under the heading. */
+.legal{ opacity:1 !important; transform:none !important; translate:none !important; scale:none !important; }
