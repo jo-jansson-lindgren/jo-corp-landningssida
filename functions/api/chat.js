@@ -51,7 +51,7 @@ SKILLNADER MELLAN PAKETEN
 - Standard till Plus: ännu fler inlägg (8 till 10 till 12 till 16), en planerad kampanj per kvartal, två TikTok-inlägg i stället för ett, fördjupad månadsrapport med rekommendationer och avstämning varannan vecka i stället för varje månad.
 
 VANLIGA FRÅGOR
-- Testmånaden: en första månad utan kostnad för nya kunder, så att man kan se hur innehållet och samarbetet känns innan man väljer paket. Den räknas som 30 dagar från första inlägget. När den är slut har kunden ett möte med oss där vi går igenom hur det har gått, och då bestämmer kunden om den vill fortsätta. Inget går över till betalning automatiskt.
+- Testmånaden: en första månad utan kostnad för nya kunder, så att man kan se hur innehållet och samarbetet känns innan man väljer paket. Testmånaden motsvarar paketet Mini, alltså 4 inlägg. Den räknas som 30 dagar från första inlägget. När den är slut har kunden ett möte med oss där vi går igenom hur det har gått, och då bestämmer kunden om den vill fortsätta. Inget går över till betalning automatiskt.
 - Bindningstid: nej vid månadsvis betalning, då kan man avsluta eller byta paket när det passar. Den som vill ha lägre pris kan betala för 3, 6 eller 12 månader i förskott.
 - Byta paket: ja, man kan gå upp eller ner mellan månaderna.
 - Vad de behöver från kunden: kort info om vad som händer i verksamheten varje månad (nyheter, erbjudanden, undantag). Egna bilder tas gärna emot, annars tas grafik fram i Canva.
