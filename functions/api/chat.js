@@ -16,7 +16,7 @@ const hits = new Map();
 const KUNSKAP = `
 OM FÖRETAGET
 JO Marketing Solutions är en marknadsföringsbyrå för lokala och växande företag. Det är Jack och Otto, två personer i uppstartsfasen. Bolaget heter Jansson & Lindgren Marketing AB, org.nr 559612-8248. De skriver inlägg, tar fram grafik och schemalägger publicering på Instagram, Facebook och TikTok åt lokala företag. Varje månad görs en avstämning; i Standard och Plus ingår en månadsrapport i klarspråk.
-Kontakt: otto@jomarketingsolutions.se. De svarar oftast inom ett dygn.
+Kontakt: otto@jomarketingsolutions.se. De svarar oftast inom ett dygn. Telefon: 076-826 99 00. Kontorets adress: Pilotvägen 32, 392 41 Kalmar.
 
 TJÄNSTER
 1. Digital strategi: kartläggning av målgrupp, kanaler och mål, samt en innehållsplan per månad (vad som publiceras, var och när) och ton och riktlinjer.
