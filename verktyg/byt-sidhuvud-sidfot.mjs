@@ -5,6 +5,7 @@
 // Går att köra flera gånger: en fil som redan har nya versionen blir likadan igen.
 // Sidor som hämtar sina filer med absoluta sökvägar (som 404.html, href="/assets/...") får absoluta länkar.
 // Inga beroenden, bara Node.
+// OBS (dec 2026): sidfoten nedan saknar telefon och adress som sidorna har idag. Uppdatera den innan du kör skriptet.
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { basename, join, resolve, dirname } from 'node:path';
@@ -38,7 +39,12 @@ const LAS_MER = [
 ];
 
 function bygg(sida, absolut) {
-  const u = (fil) => (absolut ? (fil === 'index.html' ? '/' : '/' + fil) : fil);
+  // Sidlänkar utan .html (samma som canonical), så att klick inte går via en omdirigering.
+  const u = (fil) => {
+    if (fil === 'index.html') return '/';
+    const ren = fil.endsWith('.html') ? fil.slice(0, -5) : fil;
+    return absolut ? '/' + ren : ren;
+  };
   const nu = (fil) => (fil === sida ? ' aria-current="page"' : '');
   const lista = (rader) => rader.map(([fil, text]) => `          <li><a href="${u(fil)}"${nu(fil)}>${text}</a></li>`).join('\n');
 

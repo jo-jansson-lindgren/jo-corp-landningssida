@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The pages search engines should know about. Same addresses as each page's canonical tag.
-     Legal pages and 404 are left out on purpose (they are noindex). -->
+     Legal pages, 404 and the made-up example cases are left out on purpose (they are noindex). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jomarketingsolutions.se/</loc></url>
   <url><loc>https://jomarketingsolutions.se/tjanster</loc></url>
@@ -11,11 +11,6 @@
   <url><loc>https://jomarketingsolutions.se/vanliga-fragor</loc></url>
   <url><loc>https://jomarketingsolutions.se/exempel</loc></url>
   <url><loc>https://jomarketingsolutions.se/case-studio-kalmar</loc></url>
-  <url><loc>https://jomarketingsolutions.se/case-cafe-solros</loc></url>
-  <url><loc>https://jomarketingsolutions.se/case-hansson-vvs</loc></url>
-  <url><loc>https://jomarketingsolutions.se/case-boutique-lykke</loc></url>
-  <url><loc>https://jomarketingsolutions.se/case-salong-ljusgarden</loc></url>
-  <url><loc>https://jomarketingsolutions.se/case-trattoria-fyrtornet</loc></url>
   <url><loc>https://jomarketingsolutions.se/om-oss</loc></url>
   <url><loc>https://jomarketingsolutions.se/kontakt</loc></url>
   <url><loc>https://jomarketingsolutions.se/guider/vad-kostar-hjalp-med-sociala-medier-for-smaforetag</loc></url>

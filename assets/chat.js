@@ -73,7 +73,7 @@
   form.appendChild(send);
 
   var foot = el('div', 'jo-chat-foot');
-  foot.innerHTML = 'Svaren skapas av en AI och kan vara fel. För bindande besked, <a href="kontakt.html">kontakta oss</a>.';
+  foot.innerHTML = 'Svaren skapas av en AI och kan vara fel. För bindande besked, <a href="kontakt">kontakta oss</a>.';
 
   panel.appendChild(head);
   panel.appendChild(log);

@@ -33,7 +33,7 @@ var TURBINABLE_LAUNCH = false;
       '<source src="' + VIDEO + '" type="video/mp4" />' +
       'Din webbläsare kan inte spela upp filmen.</video>' +
       '<div class="jo-film-bar"><p>37 sekunder om hur vi håller ditt företags sociala medier igång.</p>' +
-      '<a class="btn-primary" href="boka.html">Boka möte ' +
+      '<a class="btn-primary" href="boka">Boka möte ' +
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
     document.body.appendChild(film);
     var video = film.querySelector('video');
