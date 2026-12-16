@@ -32,7 +32,13 @@
       Identifierarna nedan måste vara exakt samma som i Cal.com (stora och små bokstäver
       räknas). Använd inte å, ä eller ö i identifierarna.
 
-   3) Integritet (ändra inte utan att tänka efter)
+   3) Från Turbinable
+      Appen skickar kunder hit med svaren i adressens hash, t.ex.
+        boka#fran=turbinable&foretag=...&mejl=...&telefon=...&amne=synlig-i-ai
+      Då fylls fälten i, branschen blir Annat och bara de frågor som saknas visas.
+      Hashen tas bort ur adressfältet direkt, så att mejl och telefon inte ligger kvar.
+
+   4) Integritet (ändra inte utan att tänka efter)
       Svaren hamnar aldrig i vår egen adress, sparas aldrig i webbläsaren (inga kakor,
       localStorage eller sessionStorage) och skickas bara med i länken till Cal.com.
       Knapparnas texter innehåller inga svar, så statistiken (Umami) kan inte
@@ -83,9 +89,19 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
     telefon: document.getElementById('err-telefon')
   };
 
+  // anteckningar till Cal.com för ämnen som appen kan skicka
+  var AMNEN = {
+    'synlig-i-ai': 'Från Turbinable: hjälp med planen i Synlig i AI.'
+  };
+  var MAXLANGD = { foretag: 100, mejl: 254, telefon: 30 };
+
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var calUrl = giltigCalLank(CAL_LANK);
   var current = 1;
+  var ordning = [1, 2, 3, 4];  // frågorna som visas, i tur och ordning
+  var amneRad = '';
+
+  var franApp = lasFranTurbinable();
 
   // ---------- läge: kalender eller mejl-reserv ----------
   if (calUrl) {
@@ -96,9 +112,45 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
   }
 
   form.hidden = false;
-  show(1, false);
+  if (franApp) {
+    document.querySelector('.boka-sub').textContent = 'Bara några klick kvar.';
+    document.getElementById('boka-fran').hidden = false;
+    ordning = ordning.filter(function (n) { return !arGiltig(n); });
+    show(ordning.length ? ordning[0] : ANTAL_FRAGOR + 1, false);
+    // ett ifyllt men felaktigt värde (t.ex. trasigt mejl) visar felet direkt
+    var forsta = inputs[['', 'foretag', '', 'mejl', 'telefon'][ordning[0]]];
+    if (forsta && forsta.value) validate(ordning[0]);
+  } else {
+    show(1, false);
+  }
 
   // ---------- hjälpfunktioner ----------
+  // Läser svaren från appen. Värdena sätts bara som value på fälten, aldrig som HTML.
+  function lasFranTurbinable() {
+    var hash = window.location.hash.slice(1);
+    if (!hash) return false;
+    var p;
+    try { p = new URLSearchParams(hash); } catch (e) { return false; }
+    if (p.get('fran') !== 'turbinable') return false;
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+
+    ['foretag', 'mejl', 'telefon'].forEach(function (k) {
+      var v = trim((p.get(k) || '').replace(/[\u0000-\u001f\u007f]/g, ' '));
+      if (v && v.length <= MAXLANGD[k]) inputs[k].value = v;
+    });
+    if (!valdBransch()) radios.filter(function (r) { return r.value === 'Annat'; })[0].checked = true;
+    if (Object.prototype.hasOwnProperty.call(AMNEN, p.get('amne'))) amneRad = AMNEN[p.get('amne')];
+    return true;
+  }
+
+  // samma kontroll som validate, men utan felmeddelanden
+  function arGiltig(step) {
+    var ok = validate(step);
+    if (step === 2) setError('bransch', '');
+    else setError(['', 'foretag', '', 'mejl', 'telefon'][step], '');
+    return ok;
+  }
+
   function giltigCalLank(lank) {
     lank = (lank || '').trim();
     if (!lank) return null;
@@ -177,9 +229,10 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
     });
 
     var last = n > ANTAL_FRAGOR;
-    countEl.textContent = last ? 'Sista steget' : 'Fråga ' + n + ' av ' + ANTAL_FRAGOR;
-    barFill.style.width = (last ? 100 : (n / ANTAL_FRAGOR) * 100) + '%';
-    backBtn.hidden = n === 1;
+    var plats = ordning.indexOf(n) + 1;
+    countEl.textContent = last ? 'Sista steget' : 'Fråga ' + plats + ' av ' + ordning.length;
+    barFill.style.width = (last ? 100 : (plats / ordning.length) * 100) + '%';
+    backBtn.hidden = last ? !ordning.length : plats <= 1;
     nextBtn.hidden = last;
     enterHint.hidden = last;
 
@@ -203,11 +256,13 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
       if (bad) bad.focus();
       return;
     }
-    show(current + 1, true);
+    var i = ordning.indexOf(current);
+    show(i < ordning.length - 1 ? ordning[i + 1] : ANTAL_FRAGOR + 1, true);
   }
 
   function back() {
-    if (current > 1) show(current - 1, true);
+    var i = current > ANTAL_FRAGOR ? ordning.length : ordning.indexOf(current);
+    if (i > 0) show(ordning[i - 1], true);
   }
 
   // frågan och knapparna ska synas, även när mobilens tangentbord eller kakrutan är uppe
@@ -263,7 +318,7 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
     satt(CAL_FALT.telefon, telMedLandskod(s.telefon));
     satt(CAL_FALT.foretag, s.foretag);
     satt(CAL_FALT.bransch, s.bransch);
-    satt(CAL_FALT.anteckning, 'Företag: ' + s.foretag + '\nBransch: ' + s.bransch);
+    satt(CAL_FALT.anteckning, (amneRad ? amneRad + '\n' : '') + 'Företag: ' + s.foretag + '\nBransch: ' + s.bransch);
     return u.href;
   }
 
@@ -316,7 +371,11 @@ var RESERV_MEJL = 'otto@jomarketingsolutions.se';  // används bara i reservläg
   });
 
   form.querySelectorAll('.boka-edit').forEach(function (b) {
-    b.addEventListener('click', function () { show(Number(b.getAttribute('data-goto')), true); });
+    b.addEventListener('click', function () {
+      var n = Number(b.getAttribute('data-goto'));
+      if (ordning.indexOf(n) < 0) ordning = ordning.concat(n).sort();
+      show(n, true);
+    });
   });
 
   document.getElementById('boka-go-cal').addEventListener('click', function () {

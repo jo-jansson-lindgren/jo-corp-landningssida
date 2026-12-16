@@ -13,12 +13,12 @@
 <meta property="og:type" content="website" />
 <link rel="icon" href="assets/favicon.png" type="image/png" />
 <link rel="stylesheet" href="assets/styles.css?v=1201" />
-<link rel="stylesheet" href="assets/boka.css" />
+<link rel="stylesheet" href="assets/boka.css?v=1216a" />
 <noscript><style>.boka-sub{ display:none; }</style></noscript>
 <!-- Den här sidan laddar inte chatten (chat.js), nyhetsrutan (news.js) eller rörelseeffekterna
      (gsap, ScrollTrigger, lenis). De stör formuläret. -->
 <script src="assets/site.js?v=1130c" defer></script>
-<script src="assets/boka.js?v=1130c" defer></script>
+<script src="assets/boka.js?v=1216a" defer></script>
 </head>
 <body class="cloud">
 
@@ -104,6 +104,7 @@
       <!-- Sista steget: sammanfattning -->
       <div class="boka-step" data-step="5" hidden>
         <h2 class="boka-q" id="boka-sum-title" tabindex="-1">Stämmer det här?</h2>
+        <p class="boka-next-note boka-fran" id="boka-fran" hidden>Vi har fyllt i uppgifterna från Turbinable. Kolla att de stämmer och välj en tid.</p>
         <dl class="boka-summary">
           <div><dt>Företag</dt><dd id="sum-foretag"></dd><button type="button" class="boka-edit" data-goto="1" aria-label="Ändra företag">Ändra</button></div>
           <div><dt>Bransch</dt><dd id="sum-bransch"></dd><button type="button" class="boka-edit" data-goto="2" aria-label="Ändra bransch">Ändra</button></div>
