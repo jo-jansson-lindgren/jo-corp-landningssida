@@ -69,7 +69,7 @@ ${MENY.map(([fil, text]) => `          <li><a href="${u(fil)}"${nu(fil)}>${text}
       <div>
         <a class="brand" href="${u('index.html')}"><img src="${u('assets/logo-nav.png')}" alt="" width="22" height="22" />JO Marketing Solutions</a>
         <p class="footer-tagline">Digital strategi, varumärke och analys för lokala och växande företag.</p>
-        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Skriv upp dig på <a href="https://turbinable.com" target="_blank" rel="noopener">turbinable.com</a></p>
+        <p class="footer-turbinable">Vi har byggt Turbinable, en AI-tjänst för sociala medier. Få tre gratis inläggstexter till ditt företag på <a href="https://turbinable.com/sv" target="_blank" rel="noopener">turbinable.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Sidor</h3>
